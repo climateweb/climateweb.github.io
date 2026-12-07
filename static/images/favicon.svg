@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <g stroke="#111" stroke-width="2.4" stroke-linecap="round">
+    <line x1="8" y1="8" x2="25" y2="16"/><line x1="8" y1="8" x2="9.5" y2="25"/><line x1="9.5" y1="25" x2="25" y2="16"/>
+  </g>
+  <g stroke="#111" stroke-width="2.4">
+    <circle cx="8" cy="8" r="5.4" fill="#66c1a5"/><circle cx="25" cy="16" r="5.4" fill="#ffb101"/><circle cx="9.5" cy="25" r="5.4" fill="#89d4fd"/>
+  </g>
+</svg>

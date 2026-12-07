@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T15:40:00Z",
+  "title": "Design System: ClimateWeb",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Figure Ink",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#111111",
+          "#262626",
+          "#3a3a3a",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#bdbdbd",
+          "#ededed"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "#111111",
+          "#262626",
+          "#3a3a3a",
+          "#4a4a4a",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#bdbdbd",
+          "#ededed"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "tonalRamp": [
+          "#111111",
+          "#262626",
+          "#3a3a3a",
+          "#5c5c5c",
+          "#7a7a7a",
+          "#999999",
+          "#c4c4c4",
+          "#ededed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#c2c2c2",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#7a7a7a",
+          "#a3a3a3",
+          "#d9d9d9",
+          "#f6f6f4",
+          "#ffffff"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Plate Wash",
+        "tonalRamp": [
+          "#292924",
+          "#45453b",
+          "#616152",
+          "#86866e",
+          "#a2a290",
+          "#bdbdb2",
+          "#d9d9d3",
+          "#f6f6f4"
+        ]
+      },
+      "tweet-amber": {
+        "role": "primary",
+        "displayName": "Tweet Amber",
+        "tonalRamp": [
+          "#40300c",
+          "#71530e",
+          "#a6770c",
+          "#ffb101",
+          "#f6bd3c",
+          "#f1ce7e",
+          "#fff3d6",
+          "#faf5eb"
+        ]
+      },
+      "user-sky": {
+        "role": "primary",
+        "displayName": "User Sky",
+        "tonalRamp": [
+          "#0d2e40",
+          "#104e70",
+          "#0f6fa4",
+          "#1f3f52",
+          "#89d4fd",
+          "#a6dffd",
+          "#e7f6fe",
+          "#ebf4fa"
+        ]
+      },
+      "reply-teal": {
+        "role": "primary",
+        "displayName": "Reply Teal",
+        "tonalRamp": [
+          "#1b312b",
+          "#2b5548",
+          "#397a66",
+          "#48ad8e",
+          "#66c1a5",
+          "#9fd0c1",
+          "#e3f4ee",
+          "#eff5f3"
+        ]
+      },
+      "user-sky-wash": {
+        "role": "secondary",
+        "displayName": "Sky Wash",
+        "tonalRamp": [
+          "#0e2e3e",
+          "#124e6d",
+          "#126fa0",
+          "#0c9ce9",
+          "#89d4fd",
+          "#bcdef0",
+          "#e7f6fe",
+          "#f5fbff"
+        ]
+      },
+      "reply-teal-wash": {
+        "role": "secondary",
+        "displayName": "Teal Wash",
+        "tonalRamp": [
+          "#1b322a",
+          "#2a5546",
+          "#387b63",
+          "#46af8a",
+          "#66c1a5",
+          "#cae3da",
+          "#e3f4ee",
+          "#f3faf7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings inside section openers."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Paper title under the hero title, balanced, max 30ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-headings inside sections and cards."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "First abstract paragraph."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose at a 68ch measure; 16.5px under 640px."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions and notes, in Graphite."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pill controls."
+      },
+      "edge-label": {
+        "displayName": "Edge Label",
+        "purpose": "Lowercase words on edges, in Graphite."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "BibTeX block only."
+      }
+    },
+    "shadows": [],
+    "strokes": [
+      {
+        "name": "stroke",
+        "value": "2.5px solid #111",
+        "purpose": "Every outline, edge, arrowhead and the focus ring."
+      },
+      {
+        "name": "hairline",
+        "value": "1px solid #d9d9d9",
+        "purpose": "Dividers inside records and edge lists, top-bar scrolled state, footer."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2.5px solid #111; outline-offset: 3px; border-radius: 6px",
+        "purpose": "Keyboard focus on every interactive element."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "duration-state",
+        "value": "0.2s",
+        "purpose": "Pill background and lift, nav outline."
+      },
+      {
+        "name": "duration-bar",
+        "value": "0.3s",
+        "purpose": "Top-bar border appearing on scroll."
+      },
+      {
+        "name": "pill-lift",
+        "value": "translateY(-1px)",
+        "purpose": "Hover lift on link pills."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto",
+        "purpose": "Smooth scroll is disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "opener-inline",
+        "value": "1340px"
+      },
+      {
+        "name": "hero-nodes",
+        "value": "1180px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ],
+    "layout": [
+      {
+        "name": "content-width",
+        "value": "1080px"
+      },
+      {
+        "name": "hero-width",
+        "value": "1344px"
+      },
+      {
+        "name": "measure",
+        "value": "68ch"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Link Pill",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Outlined node-like link control in the hero link row.",
+      "html": "<a class=\"ds-pill\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16\"/></svg>Code</a>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-pill{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px;border:var(--stroke) solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:14.5px;line-height:1;text-decoration:none;transition:background-color .2s var(--ease),transform .2s var(--ease)} .ds-pill svg{width:17px;height:17px;flex:none} .ds-pill:hover{background:var(--user-wash);transform:translateY(-1px)} .ds-pill:focus-visible{outline:var(--stroke) solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "pill-primary",
+      "description": "The single sky-filled pill (BibTeX); one per page.",
+      "html": "<a class=\"ds-pill-primary\" href=\"#\">BibTeX</a>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-pill-primary{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px;border:var(--stroke) solid var(--ink);border-radius:999px;background:var(--user);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:14.5px;line-height:1;text-decoration:none;transition:background-color .2s var(--ease),transform .2s var(--ease)} .ds-pill-primary:hover{background:#a6dffd;transform:translateY(-1px)} .ds-pill-primary:focus-visible{outline:var(--stroke) solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Pending Pill",
+      "kind": "button",
+      "refersTo": "pill-pending",
+      "description": "Dashed, inert pill for a link that does not exist yet, with a trailing 'coming' state.",
+      "html": "<span class=\"ds-pill-pending\" aria-disabled=\"true\">Dataset<span class=\"ds-pill-state\">coming</span></span>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-pill-pending{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px;border:var(--stroke) dashed var(--ink);border-radius:999px;background:var(--paper);color:var(--ink-2);font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:14.5px;line-height:1;cursor:default} .ds-pill-state{font-weight:600;font-size:12px;color:var(--ink-3);padding-left:9px;border-left:1.5px solid var(--rule)}"
+    },
+    {
+      "name": "Venue Pill",
+      "kind": "chip",
+      "refersTo": "venue-pill",
+      "description": "Amber outlined venue badge under the hero subtitle.",
+      "html": "<p class=\"ds-venue\">AAAI 2027 · AI for Social Impact</p>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-venue{display:inline-block;margin:0;padding:7px 15px;border:var(--stroke) solid var(--ink);border-radius:999px;background:var(--tweet);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:14px;line-height:1.2}"
+    },
+    {
+      "name": "Legend Strip",
+      "kind": "custom",
+      "refersTo": "node-dot",
+      "description": "The figure's key: outlined node dots and an edge key with bold tabular counts.",
+      "html": "<ul class=\"ds-legend\"><li><span class=\"ds-dot ds-dot-tweet\"></span><strong>2,272,218</strong> tweets</li><li><span class=\"ds-dot ds-dot-reply\"></span><strong>2,784,446</strong> replies</li><li><span class=\"ds-dot ds-dot-user\"></span><strong>910,592</strong> users</li><li><span class=\"ds-edge-key\"></span><strong>12,333,396</strong> interactions</li></ul>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0;padding:0;list-style:none;font-family:Figtree,system-ui,sans-serif;} .ds-legend li{display:inline-flex;align-items:baseline;gap:8px;font-size:15px;color:var(--ink-2)} .ds-legend strong{font-weight:800;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums lining-nums} .ds-dot{align-self:center;display:inline-block;width:16px;height:16px;border-radius:50%;border:var(--stroke) solid var(--ink);flex:none} .ds-dot-tweet{background:var(--tweet)} .ds-dot-user{background:var(--user)} .ds-dot-reply{background:var(--reply)} .ds-edge-key{align-self:center;width:26px;height:0;border-top:var(--stroke) solid var(--ink);position:relative} .ds-edge-key::after{content:'';position:absolute;right:-1px;top:-6.5px;width:8px;height:8px;border-right:var(--stroke) solid var(--ink);border-top:var(--stroke) solid var(--ink);transform:rotate(45deg)}"
+    },
+    {
+      "name": "Section Opener",
+      "kind": "custom",
+      "refersTo": "opener-node",
+      "description": "Labelled edge from a filled source dot into a white node, then the section heading. Hangs in the margin on wide screens; sits inline and shortens below 1340px.",
+      "html": "<div class=\"ds-opener\"><span class=\"ds-opener-edge\"><span>contains</span></span><span class=\"ds-opener-node\"></span><h2>The graph</h2></div>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-opener{display:flex;align-items:center;font-family:Figtree,system-ui,sans-serif;color:var(--ink)} .ds-opener h2{margin:0 0 0 14px;font-weight:900;font-size:2.2rem;line-height:1.1;letter-spacing:-.02em} .ds-opener-edge{position:relative;flex:none;width:122px;height:26px} .ds-opener-edge::before{content:'';position:absolute;left:0;top:50%;width:10px;height:10px;border-radius:50%;background:var(--ink);transform:translateY(-50%)} .ds-opener-edge::after{content:'';position:absolute;left:8px;right:1px;top:50%;border-top:var(--stroke) solid var(--ink);transform:translateY(-50%)} .ds-opener-edge span{position:absolute;left:10px;right:6px;bottom:calc(50% + 3px);text-align:center;font-size:12.5px;font-weight:500;line-height:1;color:var(--ink-2);white-space:nowrap} .ds-opener-node{width:26px;height:26px;border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--paper);flex:none;position:relative} .ds-opener-node::after{content:'';position:absolute;right:calc(100% + 1px);top:50%;width:8px;height:8px;border-right:var(--stroke) solid var(--ink);border-top:var(--stroke) solid var(--ink);transform:translateY(-50%) rotate(45deg)}"
+    },
+    {
+      "name": "Attribute Record",
+      "kind": "card",
+      "refersTo": "record",
+      "description": "Attribute table set like Fig. 1: node-hue head, hairline rows, right-aligned tabular score.",
+      "html": "<div class=\"ds-record\"><div class=\"ds-record-head\">Post <small>· tweet attributes</small></div><table><tbody><tr><th>sentiment</th><td>positive, neutral, negative<span class=\"ds-how\">XLM-T</span></td><td class=\"ds-score\">0.962<small>F1, N = 900</small></td></tr><tr><th>emotion</th><td>dominant of 11 emotions<span class=\"ds-how\">TweetNLP</span></td><td class=\"ds-score\">0.762<small>F1, N = 900</small></td></tr></tbody></table></div>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-record{border:var(--stroke) solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper);font-family:Figtree,system-ui,sans-serif;color:var(--ink)} .ds-record-head{padding:10px 16px;border-bottom:var(--stroke) solid var(--ink);background:var(--tweet);font-weight:900;font-size:16px;text-align:center} .ds-record-head small{font-weight:600;font-size:13.5px} .ds-record table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45} .ds-record th,.ds-record td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--rule)} .ds-record tr:last-child th,.ds-record tr:last-child td{border-bottom:0} .ds-record th{font-weight:700;width:9.5em} .ds-how{display:block;color:var(--ink-3);font-size:13.5px;margin-top:2px} .ds-record td.ds-score{text-align:right;white-space:nowrap;font-weight:800;width:1%;font-variant-numeric:tabular-nums lining-nums} .ds-score small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3)}"
+    },
+    {
+      "name": "Figure Frame",
+      "kind": "card",
+      "refersTo": "frame",
+      "description": "Rounded 2.5px ink plate that holds a paper figure or a card, with a centered caption.",
+      "html": "<figure class=\"ds-figure\"><div class=\"ds-plate\"><div class=\"ds-plate-art\"></div></div><figcaption><b>Figure 2.</b> Schema with three node types and four directed edge types.</figcaption></figure>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-figure{margin:0;font-family:Figtree,system-ui,sans-serif;} .ds-plate{border:var(--stroke) solid var(--ink);border-radius:var(--radius);padding:16px;background:var(--paper)} .ds-plate-art{height:120px;background:var(--wash);border-radius:6px} .ds-figure figcaption{margin-top:12px;color:var(--ink-2);font-size:15px;line-height:1.5;text-align:center} .ds-figure figcaption b{color:var(--ink);font-weight:800}"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "Sticky top bar: node-trio mark and 900 wordmark, section links that ink a stadium outline on hover.",
+      "html": "<nav class=\"ds-topbar\"><a class=\"ds-mark\" href=\"#\"><svg viewBox=\"0 0 96 96\" width=\"30\" height=\"30\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#111\" stroke-width=\"3.5\" stroke-linecap=\"round\"><line x1=\"34.7\" y1=\"25.4\" x2=\"61.4\" y2=\"37.2\"/><line x1=\"21.4\" y1=\"34.9\" x2=\"23.5\" y2=\"60.1\"/><path d=\"M38.5 68.4 Q46.3 54.0 62.6 53.1\"/></g><g stroke=\"#111\" stroke-width=\"3.5\"><circle cx=\"20\" cy=\"19\" r=\"13\" fill=\"#66c1a5\"/><circle cx=\"77\" cy=\"44\" r=\"13\" fill=\"#ffb101\"/><circle cx=\"25\" cy=\"77\" r=\"13\" fill=\"#89d4fd\"/></g></svg>ClimateWeb</a><span class=\"ds-links\"><a href=\"#\">Abstract</a><a href=\"#\">Schema</a><a href=\"#\">BibTeX</a></span></nav>",
+      "css": ":host{--ink:#111;--ink-2:#3a3a3a;--ink-3:#5c5c5c;--rule:#d9d9d9;--paper:#fff;--wash:#f6f6f4;--tweet:#ffb101;--user:#89d4fd;--reply:#66c1a5;--user-wash:#e7f6fe;--reply-wash:#e3f4ee;--stroke:2.5px;--radius:18px;--ease:cubic-bezier(.16,1,.3,1)} .ds-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 24px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--rule);font-family:Figtree,system-ui,sans-serif;} .ds-mark{display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:-.01em;color:var(--ink);text-decoration:none} .ds-links{display:flex;gap:4px} .ds-links a{font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:999px;border:var(--stroke) solid transparent;transition:border-color .2s var(--ease)} .ds-links a:hover{border-color:var(--ink)} .ds-links a:focus-visible{outline:var(--stroke) solid var(--ink);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Figure Legend",
+    "overview": "**Creative North Star: \"Figure Legend\"**\n\nThe page is drawn in the paper's own figure language, so the reader learns the graph's legend while reading the page. Figures 1 and 2 of the ClimateWeb paper supply everything: a white ground, near-black ink, three node colors (Tweet, User, Reply), thick black outlines, rounded frames, and black arrows carrying lowercase labels in the schema's own wording. Page furniture is built from the same parts as the figures. Controls are outlined like nodes, section openers are edges running into a node, and the attribute tables are set like Fig. 1's tables.\n\nDensity is calm and academic: one wide column (1080px) of stacked sections, generous 96px section spacing, and body text at reading size (17px, 68ch measure) under heavy Figtree headings. The only confirmed rejection is the stock academic-project shell this replaced: Bulma/Nerfies grey bands, dark pills and default type.",
+    "keyCharacteristics": [
+      "White paper, #111 ink, everything outlined in a 2.5px black stroke.",
+      "Three node hues used as fills only inside that outline, and each hue keeps its node meaning.",
+      "Figtree at 900 for display and headings, 800 for labels and controls, 400 for body.",
+      "Rounded geometry: 18px frames, 12px records, fully round pills and nodes.",
+      "Flat. No shadows anywhere; depth comes from strokes and fills.",
+      "Edges are drawn, not described: a black line, a chevron arrowhead, a lowercase label."
+    ],
+    "rules": [
+      {
+        "name": "The Node Color Rule",
+        "body": "A full-strength node hue appears only as a fill inside a 2.5px #111 outline, and it means its node type: amber is Tweet/Post, sky is User, teal is Reply. Two hero controls borrow a fill without a node meaning, the amber venue pill and the sky primary pill. Ambient uses carry no outline: the sky link underline, the amber selection, and the pale wash on pill hover.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legend Match Rule",
+        "body": "When a node hue appears, its label says the matching type. Never put the amber fill beside a User label, or the sky fill beside a Tweet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Headings and node labels are 800–900, and reading text is 400. Mid weights (500–700) are only for edge labels, attribute names and small state text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every dataset count and score is set with tabular lining figures and given the bold weight, so numbers line up and read as data.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stroke Not Shadow Rule",
+        "body": "To set something apart, outline it in 2.5px ink or fill it. Never lift it with a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** outline every node, frame, pill and record in a 2.5px #111 stroke.",
+      "**Do** use a node hue only for its node type (amber Tweet/Post, sky User, teal Reply) and always inside the ink outline. The amber venue pill and sky primary pill are the two hero exceptions.",
+      "**Do** draw relationships as black edges with a chevron and a lowercase label in the schema's own wording (tweeted, mentions, in_response_to).",
+      "**Do** set counts and scores in bold tabular figures, and take every number from the paper.",
+      "**Do** give links that don't exist yet the dashed pending pill with a \"coming\" state.",
+      "**Do** keep reading text at 17px/1.6 within a 68ch measure, and headings at Figtree 900."
+    ],
+    "donts": [
+      "**Don't** use shadows; separate with strokes, fills and hairlines.",
+      "**Don't** fill a surface with a node hue that does not stand for that node type.",
+      "**Don't** return to the Bulma/Nerfies shell: grey section bands, dark filled pills, default type.",
+      "**Don't** add a second primary (sky-filled) pill.",
+      "**Don't** add new hues or tints beyond the tokens; ink tones stay on the Ink, Graphite and Pencil scale."
+    ]
+  }
+}
