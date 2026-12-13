@@ -647,10 +647,6 @@ h4 { font-weight: 800; font-size: 1.06rem; line-height: 1.3; margin: 0 0 .4em; }
 .regime__table .best { font-weight: 900; color: var(--ink); }
 .regime__table .is-flip td, .regime__table .is-flip th { background: var(--tweet-wash); }
 
-/* Keep each study's claim next to its evidence */
-@media (min-width: 1041px) {
-  .study__intro { position: sticky; top: 88px; align-self: start; }
-}
 
 /* Phones: keep section nav reachable as a scrolling row; attribute scores under text */
 @media (max-width: 900px) {
