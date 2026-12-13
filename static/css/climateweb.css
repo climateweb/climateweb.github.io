@@ -669,3 +669,9 @@ h4 { font-weight: 800; font-size: 1.06rem; line-height: 1.3; margin: 0 0 .4em; }
   .fields__panel th, .fields__panel td { border: 0; padding: 1px 0; width: auto !important; }
   .fields__tabs button { height: 36px; padding: 0 11px; font-size: 13px; }
 }
+
+/* X platform mark (inline glyph, inherits text color) */
+.xmark { display: inline-block; width: .78em; height: .78em; vertical-align: -0.06em; line-height: 0; }
+.xmark svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.hero__subtitle .xmark { margin-left: .08em; }
+.plat .xmark { width: 13px; height: 13px; vertical-align: -2px; }

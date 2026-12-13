@@ -37,7 +37,7 @@
   <link rel="icon" href="static/images/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
   <link rel="preload" href="static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/climateweb.css?v=20261213c">
+  <link rel="stylesheet" href="static/css/climateweb.css?v=20261213d">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +85,7 @@
       </div>
 
       <h1 class="hero__title" id="title">ClimateWeb</h1>
-      <p class="hero__subtitle">A Multimodal Graph Dataset of Authored and Received Climate Discourse on X</p>
+      <p class="hero__subtitle">A Multimodal Graph Dataset of Authored and Received Climate Discourse on <span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></p>
       <p class="venue">AAAI 2027 · <span class="venue__long">Special Track on </span>AI for Social Impact</p>
 
       <ul class="authors" aria-label="Authors">
@@ -154,7 +154,7 @@
       <li><span class="dot dot--reply" aria-hidden="true"></span><strong class="num" data-count="2784446">2,784,446</strong> replies</li>
       <li><span class="dot dot--user" aria-hidden="true"></span><strong class="num" data-count="910592">910,592</strong> users</li>
       <li><span class="edge-key" aria-hidden="true"></span><strong class="num" data-count="12333396">12,333,396</strong> interactions</li>
-      <li>X, January 2019 – December 2022</li>
+      <li><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span> January 2019 – December 2022</li>
     </ul>
 
     <!-- ============ Abstract ============ -->
@@ -551,13 +551,13 @@
             <tr><th scope="col">Dataset</th><th scope="col" class="r">Posts</th><th scope="col" class="r">Users</th><th scope="col">Platform</th><th scope="col">Time frame</th><th scope="col" class="c">Graph</th><th scope="col" class="c">MM</th><th scope="col" class="c">Attr.</th><th scope="col">Tasks</th></tr>
           </thead>
           <tbody>
-            <tr class="cmp__ours"><th scope="row"><span class="dot dot--user dot--sm" aria-hidden="true"></span>ClimateWeb</th><td class="r num">2.3M</td><td class="r num">911k</td><td>X</td><td>48 months</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td>network-isolation (polarization) analysis, engagement prediction</td></tr>
-            <tr><th scope="row">MuMiN</th><td class="r num">21.6M</td><td class="r num">2.0M</td><td>X</td><td>&gt;10 years</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td>misinformation detection</td></tr>
+            <tr class="cmp__ours"><th scope="row"><span class="dot dot--user dot--sm" aria-hidden="true"></span>ClimateWeb</th><td class="r num">2.3M</td><td class="r num">911k</td><td class="plat"><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></td><td>48 months</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td>network-isolation (polarization) analysis, engagement prediction</td></tr>
+            <tr><th scope="row">MuMiN</th><td class="r num">21.6M</td><td class="r num">2.0M</td><td class="plat"><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></td><td>&gt;10 years</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td>misinformation detection</td></tr>
             <tr><th scope="row">SMPD</th><td class="r num">486k</td><td class="r num">70k</td><td>Flickr</td><td>16 months</td><td class="c n">×</td><td class="c y">✓</td><td class="c y">✓</td><td>popularity (engagement) prediction</td></tr>
-            <tr><th scope="row">Peng et al. 2025</th><td class="r num">9.6k</td><td class="r n">×</td><td>X</td><td>n.r.</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">×</td><td>multimodal sentiment analysis</td></tr>
-            <tr><th scope="row">Ali et al. 2023</th><td class="r num">27k</td><td class="r">n.r.</td><td>X</td><td>n.r.</td><td class="c y">✓</td><td class="c n">×</td><td class="c y">✓</td><td>hate-speech classification, community detection</td></tr>
-            <tr><th scope="row">HateDay</th><td class="r num">240k</td><td class="r n">×</td><td>X</td><td>1 day</td><td class="c n">×</td><td class="c n">×</td><td class="c y">✓</td><td>multilingual hate-speech detection</td></tr>
-            <tr><th scope="row">ego-Twitter</th><td class="r n">×</td><td class="r num">81k</td><td>X</td><td>snapshot</td><td class="c y">✓</td><td class="c n">×</td><td class="c n">×</td><td>social circle detection</td></tr>
+            <tr><th scope="row">Peng et al. 2025</th><td class="r num">9.6k</td><td class="r n">×</td><td class="plat"><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></td><td>n.r.</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">×</td><td>multimodal sentiment analysis</td></tr>
+            <tr><th scope="row">Ali et al. 2023</th><td class="r num">27k</td><td class="r">n.r.</td><td class="plat"><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></td><td>n.r.</td><td class="c y">✓</td><td class="c n">×</td><td class="c y">✓</td><td>hate-speech classification, community detection</td></tr>
+            <tr><th scope="row">HateDay</th><td class="r num">240k</td><td class="r n">×</td><td class="plat"><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></td><td>1 day</td><td class="c n">×</td><td class="c n">×</td><td class="c y">✓</td><td>multilingual hate-speech detection</td></tr>
+            <tr><th scope="row">ego-Twitter</th><td class="r n">×</td><td class="r num">81k</td><td class="plat"><span class="xmark" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span></td><td>snapshot</td><td class="c y">✓</td><td class="c n">×</td><td class="c n">×</td><td>social circle detection</td></tr>
             <tr><th scope="row">Fedivertex</th><td class="r n">×</td><td class="r n">×<sup>†</sup></td><td>Fediverse (7 networks)</td><td>6 months</td><td class="c y">✓</td><td class="c n">×</td><td class="c n">×</td><td>community detection, link prediction, defederation</td></tr>
             <tr><th scope="row">Pushshift Reddit</th><td class="r num">652M</td><td class="r">n.r.</td><td>Reddit</td><td>166 months</td><td class="c n">×</td><td class="c n">×</td><td class="c n">×</td><td>communication studies</td></tr>
             <tr><th scope="row">Pushshift Telegram</th><td class="r num">317M</td><td class="r num">2.2M</td><td>Telegram</td><td>∼50 months</td><td class="c n">×</td><td class="c n">×</td><td class="c n">×</td><td>communication studies</td></tr>
@@ -660,6 +660,6 @@
     </div>
   </footer>
 
-  <script src="static/js/climateweb.js?v=20261213c" defer></script>
+  <script src="static/js/climateweb.js?v=20261213d" defer></script>
 </body>
 </html>
