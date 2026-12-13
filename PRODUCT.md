@@ -24,7 +24,7 @@ The first climate-specific resource at this scale combining multimodal post attr
 
 ## Operating Context
 
-Read on desktop after following a link from the paper or a conference; also opened on phones from social posts. Updated in stages: placeholder now, full content after camera-ready (2026-12-14), dataset and code links before the conference.
+Read on desktop after following a link from the paper or a conference; also opened on phones from social posts. Updated in stages: camera-ready content (authors, results, figures) is on the page as of 2026-12-13; paper, dataset and code links before the conference.
 
 ## Capabilities and Constraints
 
@@ -32,7 +32,8 @@ Read on desktop after following a link from the paper or a conference; also open
 - Post attributes: sentiment, emotion, rhetorical style, named entities, topics, image-derived visual labels. User attributes: actor type, community, brokerage role.
 - Release: privacy-preserving, gated dataset on Hugging Face for research use; generated features under CC BY; code, manual annotations, fixed splits, baselines.
 - Privacy: identifiers removed, text paraphrased, images replaced by captions, timestamps coarsened.
-- Undecided: author list and order, affiliations, paper/arXiv link, Hugging Face and code URLs, BibTeX.
+- Decided (camera-ready): authors Ching-Yun Cheng*, Chien-Yun Lin*, Anh-Nhat Nguyen*, Kexin Zhang* (equal contribution), Isaac Bravo, Margret Keuper, Katharina Prasse (corresponding); affiliations University of Mannheim (DWS), TU Munich, MPI for Informatics.
+- Undecided: paper/arXiv link, Hugging Face and code URLs, final BibTeX (volume, pages). A provisional BibTeX with known fields only is on the page.
 
 ## Brand Commitments
 
@@ -40,7 +41,7 @@ None. Name "ClimateWeb" is fixed.
 
 ## Evidence on Hand
 
-- Abstract and figures from the accepted paper (submission PDF in `~/Downloads/224_ClimateWeb_A_Multimodal_Gr (3).pdf`); the team owner approved using paper figures on the page.
+- Camera-ready PDF: `../Multimodal_and_Graph_Based_Analysis_of_Climate_Change_Discourse_on_X (5).pdf`. Figures 1–2 are used as images; Figures 3–4 and Tables 3, 14, 15, 24, 27, 29 are redrawn natively from the paper's numbers. The team owner approved using paper figures on the page.
 - No logos, testimonials, usage numbers or download counts. Do not invent any.
 
 ## Product Principles

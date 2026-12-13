@@ -286,3 +286,14 @@ A sticky top bar with the node-trio logo mark and a 900 wordmark on the left, an
 - **Don't** return to the Bulma/Nerfies shell: grey section bands, dark filled pills, default type.
 - **Don't** add a second primary (sky-filled) pill.
 - **Don't** add new hues or tints beyond the tokens; ink tones stay on the Ink, Graphite and Pencil scale.
+
+## Camera-ready components (2026-12-13)
+
+Figures beyond Fig. 1–2 are drawn natively (inline SVG/HTML, `static/js/climateweb.js`) from the paper's tables, never traced from images, and always cite the table they come from.
+
+- **Segmented control** (`.seg__btn`): node-outlined pills; pressed state is solid ink. Used for authored/received view, confidence threshold (Table 14) and label budget (Table 27).
+- **Dot-and-CI plot** (polarization, Table 24): cluster level filled teal, user level hollow; significant points (BH q < 0.05) solid ink with an amber halo. No colour-only encoding: level is also fill vs hollow.
+- **Line chart** (engagement, Table 27): foundation models solid ink, tree models dashed grey; each series also has its own marker shape filled with a node colour. Means only, no invented error bars. Series names sit at the right end with collision spacing.
+- **Stacked bars**: behavioral user types (tweet amber = authored, reply teal = received, stripes = both); community sizes (user sky, top 4 solid, rest wash).
+- **Comparison table** (Table 3): ours row in user-sky wash with an ink rule, horizontally scrollable in its frame on phones.
+- Motion: bars grow in once on scroll; hero edges draw in. All of it is disabled under `prefers-reduced-motion`.

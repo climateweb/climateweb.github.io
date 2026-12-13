@@ -5,13 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>ClimateWeb: A Multimodal Graph Dataset of Authored and Received Climate Discourse on X</title>
-  <meta name="description" content="ClimateWeb is a large-scale multimodal graph dataset of image-bearing climate discourse on X (2019–2022): 2.27M tweets, 2.78M replies and 911K users. AAAI 2027, AI for Social Impact track.">
-  <meta name="keywords" content="ClimateWeb, climate change communication, social media, multimodal dataset, knowledge graph, echo chambers, polarization, AAAI 2027">
+  <meta name="description" content="ClimateWeb is a large-scale multimodal graph dataset of image-bearing climate discourse on X (2019–2022): 2,272,218 tweets, 2,784,446 replies and 910,592 users with preserved interaction topology. AAAI 2027, Special Track on AI for Social Impact.">
+  <meta name="keywords" content="ClimateWeb, climate change communication, social media, multimodal dataset, knowledge graph, echo chambers, polarization, engagement prediction, tabular foundation models, AAAI 2027">
+  <meta name="author" content="Ching-Yun Cheng, Chien-Yun Lin, Anh-Nhat Nguyen, Kexin Zhang, Isaac Bravo, Margret Keuper, Katharina Prasse">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://climateweb.github.io/">
+
+  <meta name="citation_title" content="ClimateWeb: A Multimodal Graph Dataset of Authored and Received Climate Discourse on X">
+  <meta name="citation_author" content="Cheng, Ching-Yun">
+  <meta name="citation_author" content="Lin, Chien-Yun">
+  <meta name="citation_author" content="Nguyen, Anh-Nhat">
+  <meta name="citation_author" content="Zhang, Kexin">
+  <meta name="citation_author" content="Bravo, Isaac">
+  <meta name="citation_author" content="Keuper, Margret">
+  <meta name="citation_author" content="Prasse, Katharina">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="ClimateWeb: A Multimodal Graph Dataset of Authored and Received Climate Discourse on X">
-  <meta property="og:description" content="A large-scale multimodal graph dataset of image-bearing climate discourse on X (2019–2022). AAAI 2027, AI for Social Impact track.">
+  <meta property="og:description" content="2,272,218 image-bearing tweets, 2,784,446 replies and 910,592 users on X (2019–2022), with preserved interaction topology. AAAI 2027, AI for Social Impact track.">
   <meta property="og:url" content="https://climateweb.github.io/">
   <meta property="og:image" content="https://climateweb.github.io/static/images/fig1-climateweb-overview.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,15 +49,18 @@
       </a>
       <nav class="topnav" aria-label="Sections">
         <a href="#abstract">Abstract</a>
-        <a href="#schema">Schema</a>
+        <a href="#schema">Graph</a>
+        <a href="#users">Users</a>
         <a href="#analyses">Analyses</a>
+        <a href="#compare">Compare</a>
         <a href="#release">Release</a>
-        <a href="#bibtex">BibTeX</a>
+        <a href="#bibtex">Cite</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
+    <!-- ============ Hero ============ -->
     <section class="hero" aria-labelledby="title">
       <div class="hero__nodes" aria-hidden="true">
         <svg class="hero__nodes--left" viewBox="0 0 210 260">
@@ -53,7 +69,7 @@
               <path d="M1 1 L9 5 L1 9" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
           </defs>
-          <line x1="66" y1="96" x2="104" y2="176" stroke="#111" stroke-width="2.5" marker-end="url(#arrow)"/>
+          <line class="draw" x1="66" y1="96" x2="104" y2="176" stroke="#111" stroke-width="2.5" marker-end="url(#arrow)"/>
           <text class="edge-label" transform="translate(98 116) rotate(64)">mentions</text>
           <circle cx="54" cy="58" r="38" fill="#66c1a5" stroke="#111" stroke-width="2.5"/>
           <text class="node-label" x="54" y="62.5" text-anchor="middle">Reply</text>
@@ -61,7 +77,7 @@
           <text class="node-label" x="118" y="218.5" text-anchor="middle">User</text>
         </svg>
         <svg class="hero__nodes--right" viewBox="0 0 200 180">
-          <line x1="2" y1="150" x2="98" y2="112" stroke="#111" stroke-width="2.5" marker-end="url(#arrow)"/>
+          <line class="draw" x1="2" y1="150" x2="98" y2="112" stroke="#111" stroke-width="2.5" marker-end="url(#arrow)"/>
           <text class="edge-label" transform="translate(20 132) rotate(-21.6)">tweeted</text>
           <circle cx="136" cy="92" r="42" fill="#ffb101" stroke="#111" stroke-width="2.5"/>
           <text class="node-label" x="136" y="96.5" text-anchor="middle">Tweet</text>
@@ -71,7 +87,22 @@
       <h1 class="hero__title" id="title">ClimateWeb</h1>
       <p class="hero__subtitle">A Multimodal Graph Dataset of Authored and Received Climate Discourse on X</p>
       <p class="venue">AAAI 2027 · <span class="venue__long">Special Track on </span>AI for Social Impact</p>
-      <p class="authors">Authors and affiliations follow the camera-ready version.</p>
+
+      <ul class="authors" aria-label="Authors">
+        <li>Ching-Yun Cheng<sup>1*</sup></li>
+        <li>Chien-Yun Lin<sup>1*</sup></li>
+        <li>Anh-Nhat Nguyen<sup>1*</sup></li>
+        <li>Kexin Zhang<sup>1*</sup></li>
+        <li>Isaac Bravo<sup>2</sup></li>
+        <li>Margret Keuper<sup>1,3</sup></li>
+        <li>Katharina Prasse<sup>1†</sup></li>
+      </ul>
+      <ul class="affils" aria-label="Affiliations">
+        <li><sup>1</sup>Data and Web Science Group, University of Mannheim</li>
+        <li><sup>2</sup>Technical University of Munich</li>
+        <li><sup>3</sup>Max Planck Institute for Informatics, Saarland Informatics Campus</li>
+      </ul>
+      <p class="notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author: <a href="mailto:katharina.prasse@uni-mannheim.de">katharina.prasse@uni-mannheim.de</a></span></p>
 
       <ul class="links" aria-label="Paper, dataset, code and citation">
         <li>
@@ -95,7 +126,7 @@
         <li>
           <a class="pill pill--primary" href="#bibtex">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V12a6 6 0 0 1 6-6M14 18v-6a6 6 0 0 1 6-6M4 12h5v6H4zM14 12h5v6h-5z"/></svg>
-            BibTeX<span class="pill__state">coming</span>
+            BibTeX
           </a>
         </li>
       </ul>
@@ -107,7 +138,7 @@
           <picture>
             <source srcset="static/images/fig1-climateweb-overview.webp" type="image/webp">
             <img src="static/images/fig1-climateweb-overview.jpg" width="2400" height="802" fetchpriority="high"
-                 alt="Two example tweets and one user from ClimateWeb, each shown as an attribute table (text, sentiment, emotion, topic, visual type, engagement; user ID, actor type, broker flag, community, E–I index), connected by tweeted and mentions edges, zoomed out of a dense network of amber tweet nodes and blue user nodes.">
+                 alt="Two example tweets and one user from ClimateWeb, each shown as an attribute table (text, sentiment, emotion, topic, visual type, engagement; user ID, actor type, broker flag, community, E–I index), connected by tweeted and mentions edges, zoomed out of a dense network of amber tweet nodes and blue user nodes. The engagement rows and the E–I index row are highlighted in red.">
           </picture>
         </div>
         <p class="plate__hint">
@@ -115,26 +146,38 @@
           <a href="static/images/fig1-climateweb-overview.jpg">Open Figure 1 full size</a>
         </p>
       </div>
-      <figcaption><b>Figure 1.</b> <i>ClimateWeb</i> comprises 910,592 X users, 2,272,218 tweets, and 2,784,446 replies and their 12,333,396 interactions, enriched with both content and network features relevant for climate change discourse analysis.</figcaption>
+      <figcaption><b>Figure 1.</b> <i>ClimateWeb</i> comprises 910,592 X users, 2,272,218 tweets, and 2,784,446 replies and their 12,333,396 interactions, enriched with both content and network features relevant for climate change discourse analysis. The red highlight indicates the analysis target, i.e., tweet engagement and polarization, operationalized using the E–I Index (Krackhardt and Stern 1988).</figcaption>
     </figure>
 
     <ul class="legend" aria-label="Dataset size">
-      <li><span class="dot dot--tweet" aria-hidden="true"></span><strong class="num">2,272,218</strong> image-bearing tweets</li>
-      <li><span class="dot dot--reply" aria-hidden="true"></span><strong class="num">2,784,446</strong> replies</li>
-      <li><span class="dot dot--user" aria-hidden="true"></span><strong class="num">910,592</strong> users</li>
-      <li><span class="edge-key" aria-hidden="true"></span><strong class="num">12,333,396</strong> interactions</li>
+      <li><span class="dot dot--tweet" aria-hidden="true"></span><strong class="num" data-count="2272218">2,272,218</strong> image-bearing tweets</li>
+      <li><span class="dot dot--reply" aria-hidden="true"></span><strong class="num" data-count="2784446">2,784,446</strong> replies</li>
+      <li><span class="dot dot--user" aria-hidden="true"></span><strong class="num" data-count="910592">910,592</strong> users</li>
+      <li><span class="edge-key" aria-hidden="true"></span><strong class="num" data-count="12333396">12,333,396</strong> interactions</li>
       <li>X, January 2019 – December 2022</li>
     </ul>
 
+    <!-- ============ Abstract ============ -->
     <section class="section" id="abstract" aria-labelledby="h-abstract">
       <div class="opener"><span class="opener__edge" aria-hidden="true"><span>describes</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-abstract">Abstract</h2></div>
-      <div class="prose">
-        <p class="lede">Climate change poses an unprecedented threat to global ecological stability and human society, demanding rapid and evidence-based solutions. Online climate communication plays a pivotal role in directing public focus and fostering engagement toward climate action, yet communicators lack evidence about how messages travel through heterogeneous and polarized online networks.</p>
-        <p>To address this, we present ClimateWeb, a large-scale multimodal knowledge graph capturing image-bearing climate discourse on X (2019–2022), comprising 2,272,218 tweets, 2,784,446 replies, and 910,592 users with preserved interaction topology. ClimateWeb distinguishes each user’s authored content from the content directed at them — the interplay that echo-chamber analysis requires — and enriches posts with sentiment, emotion, rhetorical style, named entities, topics, and image-derived visual labels, and users with actor types, communities, and brokerage roles.</p>
-        <p>Key automatic annotations are validated against human-labeled reference sets; topics are assessed via coherence. We demonstrate ClimateWeb’s utility through two example analyses: an illustrative five-community study relating authored–received content gaps to community-level network isolation, and an engagement benchmark in which tabular foundation models match a full AutoGluon ensemble with 0.34% of the training labels.</p>
+      <div class="abstract">
+        <div class="prose">
+          <p class="lede">Climate change poses an unprecedented threat to global ecological stability and human society, demanding rapid and evidence-based solutions. Online climate communication plays a pivotal role in directing public focus and fostering engagement toward climate action, yet communicators lack evidence about how messages travel through heterogeneous and polarized online networks.</p>
+          <p>To address this, we present ClimateWeb, a large-scale multimodal knowledge graph capturing image-bearing climate discourse on X (2019–2022), comprising 2,272,218 tweets, 2,784,446 replies, and 910,592 users with preserved interaction topology. ClimateWeb distinguishes each user’s authored content from the content directed at them — the interplay that echo-chamber analysis requires — and enriches posts with sentiment, emotion, rhetorical style, named entities, topics, and image-derived visual labels, and users with actor types, communities, and brokerage roles.</p>
+          <p>Key automatic annotations are validated against human-labeled reference sets; topics are assessed via coherence. We demonstrate ClimateWeb’s utility through two example analyses: a study relating authored–received content gaps to community-level network isolation, and an engagement benchmark in which tabular foundation models match a full AutoGluon ensemble with 0.34% of the training labels. We release ClimateWeb in privacy-preserving form.</p>
+        </div>
+        <aside class="contrib" aria-label="Main contributions">
+          <h3>Main contributions</h3>
+          <ol>
+            <li><strong>A climate-communication graph dataset</strong>, to our knowledge the first climate-specific resource at this scale to combine multimodal post attributes, user roles and preserved interaction topology.</li>
+            <li><strong>A documented and evaluated enrichment pipeline</strong>, released with its code and manual annotations.</li>
+            <li><strong>Two example analyses with reusable protocols</strong>: polarization and content, and engagement prediction, with splits, evaluation code and baseline results.</li>
+          </ol>
+        </aside>
       </div>
     </section>
 
+    <!-- ============ The graph ============ -->
     <section class="section" id="schema" aria-labelledby="h-schema">
       <div class="opener"><span class="opener__edge" aria-hidden="true"><span>contains</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-schema">The graph</h2></div>
       <div class="schema">
@@ -151,28 +194,92 @@
         <div>
           <h3>Three node types, four directed edges</h3>
           <ul class="edges">
-            <li><span class="node-tag"><span class="dot dot--user" aria-hidden="true"></span>User</span><span class="arrow"><span>tweeted</span></span><span class="node-tag"><span class="dot dot--tweet" aria-hidden="true"></span>Tweet</span></li>
-            <li><span class="node-tag"><span class="dot dot--tweet" aria-hidden="true"></span>Tweet</span><span class="arrow"><span>mentions</span></span><span class="node-tag"><span class="dot dot--user" aria-hidden="true"></span>User</span></li>
-            <li><span class="node-tag"><span class="dot dot--reply" aria-hidden="true"></span>Reply</span><span class="arrow"><span>in_response_to</span></span><span class="node-tag"><span class="dot dot--tweet" aria-hidden="true"></span>Tweet</span></li>
-            <li><span class="node-tag"><span class="dot dot--reply" aria-hidden="true"></span>Reply</span><span class="arrow"><span>mentions</span></span><span class="node-tag"><span class="dot dot--user" aria-hidden="true"></span>User</span></li>
+            <li><span class="node-tag"><span class="dot dot--user" aria-hidden="true"></span>User</span><span class="arrow"><span>tweeted</span></span><span class="node-tag"><span class="dot dot--tweet" aria-hidden="true"></span>Tweet</span><span class="edges__n num">2,368,697</span></li>
+            <li><span class="node-tag"><span class="dot dot--tweet" aria-hidden="true"></span>Tweet</span><span class="arrow"><span>mentions</span></span><span class="node-tag"><span class="dot dot--user" aria-hidden="true"></span>User</span><span class="edges__n num">366,525</span></li>
+            <li><span class="node-tag"><span class="dot dot--reply" aria-hidden="true"></span>Reply</span><span class="arrow"><span>in_response_to</span></span><span class="node-tag"><span class="dot dot--tweet" aria-hidden="true"></span>Tweet</span><span class="edges__n num">2,784,446</span></li>
+            <li><span class="node-tag"><span class="dot dot--reply" aria-hidden="true"></span>Reply</span><span class="arrow"><span>mentions</span></span><span class="node-tag"><span class="dot dot--user" aria-hidden="true"></span>User</span><span class="edges__n num">6,813,728</span></li>
           </ul>
-          <p class="schema__note">Because authorship and mentions are kept as edges, every user has two sides: what they <strong>authored</strong> and what was <strong>directed at them</strong>. That authored–received pair is what echo-chamber analysis needs.</p>
-          <p class="schema__note">Collected with the Twitter Academic API in Q1 2023: tweets matching “climate change”, “climatechange” or “#climatechange”, with at least one image, posted January 2019 to December 2022.</p>
+          <p class="edges__total"><span><strong class="num">5,967,256</strong> nodes</span><span><strong class="num">12,333,396</strong> edges</span></p>
+          <p class="schema__note">Collected with the Twitter Academic API in Q1 2023: English tweets matching “climate change”, “climatechange” or “#climatechange”, with at least one image, posted January 2019 to December 2022.</p>
         </div>
       </div>
 
+      <!-- Authored vs received explainer -->
+      <div class="ar" id="authored-received">
+        <div class="ar__text">
+          <h3>Every user has two sides</h3>
+          <p>Because authorship and mentions are kept as edges, ClimateWeb separates what a user <strong>authored</strong> from what was <strong>directed at them</strong>. Comparing the two profiles shows whether users receive the kind of content they produce, which is the interplay echo-chamber analysis requires.</p>
+          <div class="seg" role="group" aria-label="Highlight one side of the user">
+            <button type="button" class="seg__btn" data-ar="authored" aria-pressed="false"><span class="seg__sw seg__sw--a" aria-hidden="true"></span>Authored</button>
+            <button type="button" class="seg__btn" data-ar="received" aria-pressed="false"><span class="seg__sw seg__sw--r" aria-hidden="true"></span>Received</button>
+            <button type="button" class="seg__btn" data-ar="both" aria-pressed="true">Both</button>
+          </div>
+          <p class="ar__explain" aria-live="polite" data-ar-text>The <b>authored</b> profile averages attributes over the tweets a user wrote. The <b>received</b> profile averages the same attributes over tweets that mention or reply-mention them. The gap between the two is the absolute difference of the distributions.</p>
+        </div>
+        <div class="ar__fig" data-view="both">
+          <svg viewBox="0 0 520 300" role="img" aria-labelledby="ar-title">
+            <title id="ar-title">A user in the middle. On the left, the user tweeted two tweets (authored). On the right, a tweet and a reply mention the user (received).</title>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            </defs>
+            <rect class="ar__zone ar__zone--a" x="8" y="18" width="226" height="264" rx="18"/>
+            <rect class="ar__zone ar__zone--r" x="286" y="18" width="226" height="264" rx="18"/>
+            <text class="ar__zlabel ar__zlabel--a" x="22" y="44">authored</text>
+            <text class="ar__zlabel ar__zlabel--r" x="498" y="44" text-anchor="end">received</text>
+            <g class="ar__side ar__side--a">
+              <line x1="234" y1="150" x2="104" y2="96" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+              <line x1="234" y1="150" x2="104" y2="206" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+              <text class="ar__elabel" transform="translate(170 114) rotate(22.5)" text-anchor="middle">tweeted</text>
+              <text class="ar__elabel" transform="translate(166 196) rotate(-22.5)" text-anchor="middle">tweeted</text>
+              <circle cx="72" cy="84" r="32" fill="#ffb101" stroke="#111" stroke-width="2.5"/>
+              <circle cx="72" cy="216" r="32" fill="#ffb101" stroke="#111" stroke-width="2.5"/>
+              <text class="ar__nlabel" x="72" y="88.5">Tweet</text>
+              <text class="ar__nlabel" x="72" y="220.5">Tweet</text>
+            </g>
+            <g class="ar__side ar__side--r">
+              <line x1="420" y1="96" x2="298" y2="141" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+              <line x1="420" y1="206" x2="298" y2="161" stroke="#111" stroke-width="2.5" marker-end="url(#ah)"/>
+              <text class="ar__elabel" transform="translate(354 108) rotate(-20)" text-anchor="middle">mentions</text>
+              <text class="ar__elabel" transform="translate(358 202) rotate(20)" text-anchor="middle">mentions</text>
+              <circle cx="448" cy="84" r="32" fill="#ffb101" stroke="#111" stroke-width="2.5"/>
+              <circle cx="448" cy="216" r="32" fill="#66c1a5" stroke="#111" stroke-width="2.5"/>
+              <text class="ar__nlabel" x="448" y="88.5">Tweet</text>
+              <text class="ar__nlabel" x="448" y="220.5">Reply</text>
+            </g>
+            <circle cx="260" cy="150" r="36" fill="#89d4fd" stroke="#111" stroke-width="2.5"/>
+            <text class="ar__nlabel" x="260" y="154.5">User</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="usertypes">
+        <h3>How profiled users take part</h3>
+        <div class="stack" role="img" aria-label="Of 131,205 profiled users: 49.9% broadcasters (authored only), 26.3% proactivists (authored and received), 23.8% targeted listeners (received only).">
+          <span class="stack__seg stack__seg--a" style="flex-basis:49.9%"></span>
+          <span class="stack__seg stack__seg--ar" style="flex-basis:26.3%"></span>
+          <span class="stack__seg stack__seg--r" style="flex-basis:23.8%"></span>
+        </div>
+        <dl class="stack__key">
+          <div><dt><span class="sw sw--a" aria-hidden="true"></span>Broadcasters</dt><dd><b class="num">49.9%</b> · authored only · <span class="num">65,520</span></dd></div>
+          <div><dt><span class="sw sw--ar" aria-hidden="true"></span>Proactivists</dt><dd><b class="num">26.3%</b> · authored and received · <span class="num">34,481</span></dd></div>
+          <div><dt><span class="sw sw--r" aria-hidden="true"></span>Targeted listeners</dt><dd><b class="num">23.8%</b> · received only · <span class="num">31,204</span></dd></div>
+        </dl>
+        <p class="small">Behavioral user type over the 131,205 users with complete content profiles (Suppl. L.2). Recorded as <code>user_type</code>, it captures how a user engages; actor type captures who they are.</p>
+      </div>
+
+      <!-- Attribute records -->
       <div class="records">
         <div class="record record--post">
-          <div class="record__head">Post <small>· tweet attributes</small></div>
-          <table aria-label="Post attributes, extraction method and validation score">
+          <div class="record__head">Tweet <small>· enriched attributes</small></div>
+          <table aria-label="Tweet attributes, extraction method and validation score">
             <tbody>
               <tr><th scope="row">sentiment</th><td>positive, neutral, negative<span class="how">XLM-T</span></td><td class="score num">0.962<small>F1, N = 900</small></td></tr>
-              <tr><th scope="row">emotion</th><td>dominant of 11 emotions<span class="how">TweetNLP</span></td><td class="score num">0.762<small>F1, N = 900</small></td></tr>
+              <tr><th scope="row">emotion</th><td>scores for 11 emotions and the dominant one<span class="how">TweetNLP</span></td><td class="score num">0.762<small>F1, N = 900</small></td></tr>
               <tr><th scope="row">rhetorical style</th><td>emotional appeals, logical reasoning, positive self-construction, negative representation of the other<span class="how">Qwen2.5-7B-Instruct, few-shot</span></td><td class="score num">0.826<small>F1, N = 800</small></td></tr>
-              <tr><th scope="row">named entities</th><td>18 entity types<span class="how">spaCy en_core_web_trf</span></td><td class="score num">0.789<small>F1, N = 1,704</small></td></tr>
-              <tr><th scope="row">topic</th><td>35 topics<span class="how">BERTopic, merged with Qwen3-30B-A3B</span></td><td class="score num">0.479<small>C<sub>V</sub> coherence</small></td></tr>
-              <tr><th scope="row">visual labels</th><td colspan="2">animals, climate action, consequences, image format/type, setting/background<span class="how">derived from the image</span></td></tr>
-              <tr><th scope="row">engagement</th><td colspan="2">likes + retweets + replies</td></tr>
+              <tr><th scope="row">named entities</th><td>18 entity types, from persons to laws to numeric values<span class="how">spaCy en_core_web_trf</span></td><td class="score num">0.789<small>F1, N = 1,704</small></td></tr>
+              <tr><th scope="row">topic, theme</th><td>35 topics, mapped to 5 climate-discourse themes<span class="how">BERTopic with bge-base-en-v1.5, merged with Qwen3-30B-A3B</span></td><td class="score num">0.479<small>C<sub>V</sub> coherence</small></td></tr>
+              <tr><th scope="row">visual labels</th><td>animals, climate action, consequences, setting, image type<span class="how">Gemini image captions mapped to labels with Llama 3</span></td><td class="score num">67–96%<small>human accept rate, ClimateTV</small></td></tr>
+              <tr><th scope="row">engagement</th><td colspan="2">like, reply, retweet and quote counts (Q1 2023 snapshot)</td></tr>
             </tbody>
           </table>
         </div>
@@ -180,92 +287,291 @@
           <div class="record__head">User <small>· 212,697 active users profiled</small></div>
           <table aria-label="User attributes and validation">
             <tbody>
-              <tr><th scope="row">actor type</th><td>citizen, journalist, politician, scientist/academic, organization, NGO, activist<span class="how">LLM-ensemble seed labels, propagated with DeepGraphSAGE</span></td><td class="score num">62.2<small>weighted F1 %</small></td></tr>
-              <tr><th scope="row">community</th><td colspan="2">21 Leiden communities of 500+ members, modularity Q = 0.60</td></tr>
+              <tr><th scope="row">actor type</th><td>citizen, journalist, politician, scientist/academic, organization, NGO, activist<span class="how">LLM-ensemble seed labels on 20,998 users, propagated with DeepGraphSAGE-4; released with a confidence score</span></td><td class="score num">62.1%<small>accuracy vs. 800 human labels</small></td></tr>
+              <tr><th scope="row">community</th><td colspan="2">21 Leiden communities of 500+ members (107,283 users), modularity Q = 0.60</td></tr>
               <tr><th scope="row"><span class="nw">E–I</span> index</th><td colspan="2">per community, from −0.39 (insular) to +0.55 (outward-facing)</td></tr>
               <tr><th scope="row">broker</th><td colspan="2">top decile in both betweenness and cross-community edges: 6,264 users</td></tr>
+              <tr><th scope="row">user type</th><td colspan="2">broadcaster, proactivist or targeted listener</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="records__note">Validation scores are weighted F1 against human-labeled reference sets, except topics (C<sub>V</sub> coherence) and actor type (held-out test split of the seed-labeled users). Active users are those connected to at least four tweets or replies.</p>
+        <p class="records__note">Tweet scores are weighted F1 against human-labeled reference sets, except topics (C<sub>V</sub> coherence) and visual labels (per-super-category accept rate when the same labeling pipeline was validated with three independent human annotations on ClimateTV, Suppl. D). Active users are those connected to at least four tweets or replies.</p>
       </div>
     </section>
 
+    <!-- ============ Users & communities ============ -->
+    <section class="section" id="users" aria-labelledby="h-users">
+      <div class="opener"><span class="opener__edge" aria-hidden="true"><span>profiles</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-users">Users and communities</h2></div>
+
+      <div class="duo">
+        <div class="card">
+          <h3>Actor-type labels come with a confidence</h3>
+          <p>Each of the 212,697 active users carries an inferred actor type and the model’s confidence. Confidence tracks correctness, so you can trade coverage for accuracy. Pick a threshold:</p>
+          <div class="seg seg--wrap" role="group" aria-label="Confidence threshold" data-conf-buttons></div>
+          <div class="conf" aria-live="polite">
+            <div class="conf__row">
+              <span class="conf__label">Active users kept</span>
+              <span class="conf__bar"><span class="conf__fill conf__fill--cov" data-conf-cov></span></span>
+              <b class="conf__val num" data-conf-cov-v>56.4%</b>
+            </div>
+            <div class="conf__row">
+              <span class="conf__label">Accuracy vs. human labels</span>
+              <span class="conf__bar"><span class="conf__fill conf__fill--acc" data-conf-acc></span><span class="conf__ref" style="left:62.1%" title="all labels: 62.1%"></span></span>
+              <b class="conf__val num" data-conf-acc-v>76.9%</b>
+            </div>
+            <p class="conf__note" data-conf-note>450 of the 800 human-labeled test users pass this threshold.</p>
+          </div>
+          <p class="small">Recommended: all labels for aggregate, community-level analyses; confidence ≥ 0.7 or confidence weighting for user-level and per-type analyses. Treat activist labels as indicative (Table 14, Suppl. J).</p>
+        </div>
+
+        <div class="card">
+          <h3>Minority types are flagged as uncertain</h3>
+          <p>Share of each predicted type with confidence ≥ 0.7, over all active users.</p>
+          <ul class="hbars" aria-label="Share of predicted actor types with confidence at least 0.7">
+            <li><span>Citizen</span><span class="hbars__bar"><span style="width:73%"></span></span><b class="num">73%</b></li>
+            <li><span>Journalist</span><span class="hbars__bar"><span style="width:51%"></span></span><b class="num">51%</b></li>
+            <li><span>Politician</span><span class="hbars__bar"><span style="width:51%"></span></span><b class="num">51%</b></li>
+            <li><span>Scientist/Academic</span><span class="hbars__bar"><span style="width:44%"></span></span><b class="num">44%</b></li>
+            <li><span>Organization</span><span class="hbars__bar"><span style="width:37%"></span></span><b class="num">37%</b></li>
+            <li><span>NGO</span><span class="hbars__bar"><span style="width:31%"></span></span><b class="num">31%</b></li>
+            <li><span>Activist</span><span class="hbars__bar"><span style="width:20%"></span></span><b class="num">20%</b></li>
+          </ul>
+          <p class="small">Against 800 human labels the propagated types reach 62.1% accuracy and 53.4 macro F1, close to the LLM seed labels (66.6%, 61.0) and to human inter-annotator agreement (62–63%). Against the LLM-ensemble labels of the 3,150 test users: 73.5% and 65.9 (Table 2).</p>
+        </div>
+      </div>
+
+      <div class="communities">
+        <div class="communities__head">
+          <h3>21 communities, heavily right-skewed</h3>
+          <p>Leiden yields 21 primary communities with at least 500 members, covering 107,283 users. The four largest hold 45% of them; the other 17 range from 520 to 8,277 members.</p>
+        </div>
+        <div class="cbar" role="img" aria-label="Community sizes: C-19689 13,612; C-10801 12,110; C-3412 11,214; C-3454 10,938; other 17 communities 59,409.">
+          <span class="cbar__seg cbar__seg--top" style="flex-grow:13612"><b>C-19689</b><span class="num">13,612</span></span>
+          <span class="cbar__seg cbar__seg--top" style="flex-grow:12110"><b>C-10801</b><span class="num">12,110</span></span>
+          <span class="cbar__seg cbar__seg--top" style="flex-grow:11214"><b>C-3412</b><span class="num">11,214</span></span>
+          <span class="cbar__seg cbar__seg--top" style="flex-grow:10938"><b>C-3454</b><span class="num">10,938</span></span>
+          <span class="cbar__seg cbar__seg--rest" style="flex-grow:59409"><b>Other 17 communities</b><span class="num">59,409</span></span>
+        </div>
+        <div class="cbar__brace" aria-hidden="true"><span style="flex-grow:47874">Top 4: 45% of users</span><span style="flex-grow:59409"></span></div>
+        <p class="figref">After Figure 3 of the paper. Modularity Q = 0.60, above the strong-division threshold of 0.50.</p>
+
+        <div class="types">
+          <article class="type">
+            <p class="type__tag">Type I</p>
+            <h4>NGO communities</h4>
+            <p>Led by NGOs, with a slight over-representation of politicians.</p>
+          </article>
+          <article class="type">
+            <p class="type__tag">Type II</p>
+            <h4>Institutional communities</h4>
+            <p>Dominated by organizations and scientists/academics. The most insular (lowest <span class="nw">E–I</span> index): evidence-based discourse circulating within institutional boundaries.</p>
+          </article>
+          <article class="type">
+            <p class="type__tag">Type III</p>
+            <h4>Citizen communities</h4>
+            <p>Dominated by citizens, supported by journalists and activists, with the most outward-facing, mobilization-oriented communication.</p>
+          </article>
+        </div>
+
+        <div class="ei">
+          <div class="ei__head">
+            <h3>Krackhardt <span class="nw">E–I</span> index per community</h3>
+            <p class="ei__formula" aria-label="E I equals E external minus E internal, over E external plus E internal">EI = <span class="frac"><span>E<sub>ext</sub> − E<sub>int</sub></span><span>E<sub>ext</sub> + E<sub>int</sub></span></span></p>
+          </div>
+          <div class="ei__scale" role="img" aria-label="E–I index scale from −1 (perfectly insular) to +1 (fully outward-facing). The 21 communities span −0.39 to +0.55.">
+            <span class="ei__track"></span>
+            <span class="ei__range" style="left:30.5%;width:47%"></span>
+            <span class="ei__tick" style="left:30.5%"><b class="num">−0.39</b></span>
+            <span class="ei__tick" style="left:50%"><span class="num">0</span></span>
+            <span class="ei__tick" style="left:77.5%"><b class="num">+0.55</b></span>
+            <span class="ei__end ei__end--l">−1 perfectly insular</span>
+            <span class="ei__end ei__end--r">+1 fully outward-facing</span>
+          </div>
+          <p class="small"><b>Brokers.</b> Users in the top decile of both betweenness centrality and cross-community edge count: 6,264 users, about 5% of the analyzed active users. Community typology and broker rankings hold under high-confidence, low-confidence and LLM seed labels alike (Suppl. J.2).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Analyses ============ -->
     <section class="section" id="analyses" aria-labelledby="h-analyses">
       <div class="opener"><span class="opener__edge" aria-hidden="true"><span>demonstrates</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-analyses">Example analyses</h2></div>
-      <div class="analyses">
-        <article class="analysis">
-          <svg class="analysis__graph" viewBox="0 0 300 56" role="img" aria-label="Authored: User tweeted Tweet. Received: Tweet mentions User.">
-            <g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M128 28H50M57 22l-7 6 7 6"/><path d="M254 28H174M181 22l-7 6 7 6"/></g>
-            <g stroke="#111" stroke-width="2.5"><circle cx="28" cy="28" r="20" fill="#ffb101"/><circle cx="150" cy="28" r="20" fill="#89d4fd"/><circle cx="272" cy="28" r="20" fill="#ffb101"/></g>
-            <g class="g-node"><text x="28" y="32">Tweet</text><text x="150" y="32">User</text><text x="272" y="32">Tweet</text></g>
-            <g class="g-edge"><text x="89" y="18">tweeted</text><text x="212" y="18">mentions</text></g>
-          </svg>
-          <h3>Network isolation and authored–received gaps</h3>
-          <p>For five communities spanning the range of the Krackhardt <span class="nw">E–I</span> index, we measure the gap between the content a community posts and the content it receives, across emotion, rhetorical style, topic, visual type and visual consequence.</p>
-          <p class="result">Cluster-level gaps correlate with the <span class="nw">E–I</span> index from <strong class="num">r = 0.90</strong> (emotion) to <strong class="num">0.96</strong> (rhetorical style), p &lt; 0.05.</p>
-          <p class="muted">More insular communities show smaller gaps. The association is not significant at the level of individual users.</p>
-        </article>
-        <article class="analysis">
-          <svg class="analysis__graph" viewBox="0 0 330 56" role="img" aria-label="User tweeted Tweet; Reply in_response_to Tweet.">
-            <g fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 28h76M119 22l7 6-7 6"/><path d="M280 28h-106M181 22l-7 6 7 6"/></g>
-            <g stroke="#111" stroke-width="2.5"><circle cx="28" cy="28" r="20" fill="#89d4fd"/><circle cx="150" cy="28" r="20" fill="#ffb101"/><circle cx="302" cy="28" r="20" fill="#66c1a5"/></g>
-            <g class="g-node"><text x="28" y="32">User</text><text x="150" y="32">Tweet</text><text x="302" y="32">Reply</text></g>
-            <g class="g-edge"><text x="88" y="18">tweeted</text><text x="227" y="18">in_response_to</text></g>
-          </svg>
-          <h3>Engagement prediction</h3>
-          <p>Predict a tweet’s engagement (likes, retweets and replies) from 50 features covering user history and identity, content, visual attributes, timing and network position, on a chronological 70/15/15 split, scored by RMSLE. Tabular foundation models are compared with tree-based AutoGluon models across label budgets.</p>
+      <p class="caveat caveat--top">Both analyses are demonstrations: they illustrate the questions the dataset supports and provide reference protocols for method comparison. Settling the underlying communication-science questions requires dedicated designs.</p>
+
+      <!-- 4.1 -->
+      <article class="study" id="polarization" aria-labelledby="h-pol">
+        <div class="study__intro">
+          <p class="study__num">4.1</p>
+          <h3 id="h-pol">Network isolation and authored–received gaps</h3>
+          <p>Within each of the 21 communities, users are clustered by their authored tone. For each cluster we take the gap between authored and received content across five dimensions, and correlate the community’s mean gap with its <span class="nw">E–I</span> index.</p>
+          <p class="result">Insular communities show <strong>smaller gaps</strong> between what their members author and what they receive. Outward-facing communities show larger ones.</p>
+          <p class="muted small">Cluster-level <i>r</i> = 0.50–0.56 for rhetorical style, topic, visual type and visual consequence; weak for emotion (0.21). The direction is positive in over 98% of random 15-community subsets for these four, and holds after controlling for community size (<i>r</i> = 0.49–0.54). At the individual user level there is no significant correlation (|<i>r</i>| ≤ 0.19, all <i>q</i> ≥ 0.69).</p>
+        </div>
+        <figure class="chart chart--pol">
+          <div class="chart__legend" aria-hidden="true">
+            <span><span class="lg lg--cluster"></span>cluster level</span>
+            <span><span class="lg lg--user"></span>user level</span>
+            <span><span class="lg lg--ci"></span>95% bootstrap CI</span>
+            <span><span class="lg lg--sig"></span>significant, BH <i>q</i> &lt; 0.05</span>
+          </div>
+          <div class="chart__svg" data-chart="pol"></div>
+          <figcaption>Pearson <i>r</i> between a community’s <span class="nw">E–I</span> index and its authored–received gap, across the 21 main communities. Bootstrap CIs are two-stage (communities × users); <i>q</i>: Benjamini–Hochberg over all ten tests. With 21 communities, power is limited: for topic, visual type and visual consequence the bootstrap intervals include zero by a small margin while the Fisher-z intervals exclude it, so the paper reads this as a consistent, moderate association. Drawn from Table 24 and Suppl. N.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 4.2 -->
+      <article class="study" id="engagement" aria-labelledby="h-eng">
+        <div class="study__intro">
+          <p class="study__num">4.2</p>
+          <h3 id="h-eng">Engagement prediction</h3>
+          <p>Predict a tweet’s engagement (likes + retweets + replies) from 50 features covering user history and identity, content, visual attributes, timing and network context. The split is chronological (70/15/15) and the score is RMSLE. Tabular foundation models get the labeled rows as in-context examples; tree models are trained on the same rows.</p>
           <p class="result">With 5,000 labeled examples, TabFM matches the full AutoGluon ensemble: <strong class="num">0.34%</strong> of the training labels.</p>
-          <p class="muted">Fixed splits, evaluation code and baseline results are part of the release.</p>
-        </article>
-      </div>
-      <p class="caveat">Both analyses are demonstrations: they show the questions the dataset supports and give reference protocols for comparing methods. Settling the underlying communication-science questions needs dedicated study designs.</p>
+          <p class="muted small">CatBoost needs ten times more rows to reach the same error. TabFM plateaus between 5k and 20k and degrades beyond; TabPFN v3 keeps improving; CatBoost is lowest at 50k.</p>
+        </div>
+        <figure class="chart chart--eng">
+          <div class="chart__top">
+            <div class="seg seg--wrap" role="group" aria-label="Labeled-data budget" data-eng-buttons></div>
+          </div>
+          <div class="chart__body">
+            <div class="chart__svg" data-chart="eng"></div>
+            <div class="readout" aria-live="polite" data-eng-readout></div>
+          </div>
+          <figcaption>Test RMSLE (lower is better) against labeled examples, log scale. Means over five random draws (three for TabFM at 20k). Dashed line: AutoGluon ensemble trained on all 1,474,989 training rows. Drawn from Table 27 of the paper (Figure 4).</figcaption>
+        </figure>
+
+        <div class="imp">
+          <h4>What predicts engagement</h4>
+          <p class="small">Grouped permutation importance. All three model families rank author history first and user identity second; content, network and time contribute less (Tables 29–30).</p>
+          <table class="imp__table">
+            <thead><tr><th scope="col">Feature group</th><th scope="col">AutoGluon</th><th scope="col">TabFM</th><th scope="col">TabPFN v3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Historical performance</th><td><span class="ib" style="--w:67.2%"></span><span class="num">67.2%</span></td><td><span class="ib" style="--w:60.8%"></span><span class="num">60.8%</span></td><td><span class="ib" style="--w:72.4%"></span><span class="num">72.4%</span></td></tr>
+              <tr><th scope="row">User identity</th><td><span class="ib" style="--w:17.9%"></span><span class="num">17.9%</span></td><td><span class="ib" style="--w:25.9%"></span><span class="num">25.9%</span></td><td><span class="ib" style="--w:22.7%"></span><span class="num">22.7%</span></td></tr>
+              <tr><th scope="row">Content and style</th><td><span class="ib" style="--w:12.4%"></span><span class="num">12.4%</span></td><td><span class="ib" style="--w:10.5%"></span><span class="num">10.5%</span></td><td><span class="ib" style="--w:3.7%"></span><span class="num">3.7%</span></td></tr>
+              <tr><th scope="row">Network context</th><td><span class="ib" style="--w:2.0%"></span><span class="num">2.0%</span></td><td><span class="ib" style="--w:2.6%"></span><span class="num">2.6%</span></td><td><span class="ib" style="--w:1.1%"></span><span class="num">1.1%</span></td></tr>
+              <tr><th scope="row">Temporal</th><td><span class="ib" style="--w:0.5%"></span><span class="num">0.5%</span></td><td><span class="ib" style="--w:0.3%"></span><span class="num">0.3%</span></td><td><span class="ib" style="--w:0%"></span><span class="num">0.0%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </section>
 
+    <!-- ============ Comparison ============ -->
+    <section class="section" id="compare" aria-labelledby="h-compare">
+      <div class="opener"><span class="opener__edge" aria-hidden="true"><span>extends</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-compare">Where it fits</h2></div>
+      <p class="prose intro">Interaction-based benchmarks keep the network but little content; content-focused resources keep what users say but largely discard who interacts with whom. ClimateWeb is built to keep both, for climate discourse.</p>
+      <div class="cmp" tabindex="0" role="region" aria-label="Comparison of ClimateWeb with existing social-media datasets">
+        <table>
+          <thead>
+            <tr><th scope="col">Dataset</th><th scope="col" class="r">Posts</th><th scope="col" class="r">Users</th><th scope="col">Platform</th><th scope="col">Time frame</th><th scope="col" class="c">Graph</th><th scope="col" class="c">MM</th><th scope="col" class="c">Attr.</th><th scope="col">Tasks</th></tr>
+          </thead>
+          <tbody>
+            <tr class="cmp__ours"><th scope="row"><span class="dot dot--user dot--sm" aria-hidden="true"></span>ClimateWeb</th><td class="r num">2.3M</td><td class="r num">911k</td><td>X</td><td>48 months</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td>network-isolation (polarization) analysis, engagement prediction</td></tr>
+            <tr><th scope="row">MuMiN</th><td class="r num">21.6M</td><td class="r num">2.0M</td><td>X</td><td>&gt;10 years</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td>misinformation detection</td></tr>
+            <tr><th scope="row">SMPD</th><td class="r num">486k</td><td class="r num">70k</td><td>Flickr</td><td>16 months</td><td class="c n">×</td><td class="c y">✓</td><td class="c y">✓</td><td>popularity (engagement) prediction</td></tr>
+            <tr><th scope="row">Peng et al. 2025</th><td class="r num">9.6k</td><td class="r n">×</td><td>X</td><td>n.r.</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">×</td><td>multimodal sentiment analysis</td></tr>
+            <tr><th scope="row">Ali et al. 2023</th><td class="r num">27k</td><td class="r">n.r.</td><td>X</td><td>n.r.</td><td class="c y">✓</td><td class="c n">×</td><td class="c y">✓</td><td>hate-speech classification, community detection</td></tr>
+            <tr><th scope="row">HateDay</th><td class="r num">240k</td><td class="r n">×</td><td>X</td><td>1 day</td><td class="c n">×</td><td class="c n">×</td><td class="c y">✓</td><td>multilingual hate-speech detection</td></tr>
+            <tr><th scope="row">ego-Twitter</th><td class="r n">×</td><td class="r num">81k</td><td>X</td><td>snapshot</td><td class="c y">✓</td><td class="c n">×</td><td class="c n">×</td><td>social circle detection</td></tr>
+            <tr><th scope="row">Fedivertex</th><td class="r n">×</td><td class="r n">×<sup>†</sup></td><td>Fediverse (7 networks)</td><td>6 months</td><td class="c y">✓</td><td class="c n">×</td><td class="c n">×</td><td>community detection, link prediction, defederation</td></tr>
+            <tr><th scope="row">Pushshift Reddit</th><td class="r num">652M</td><td class="r">n.r.</td><td>Reddit</td><td>166 months</td><td class="c n">×</td><td class="c n">×</td><td class="c n">×</td><td>communication studies</td></tr>
+            <tr><th scope="row">Pushshift Telegram</th><td class="r num">317M</td><td class="r num">2.2M</td><td>Telegram</td><td>∼50 months</td><td class="c n">×</td><td class="c n">×</td><td class="c n">×</td><td>communication studies</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="figref">From Table 3 of the paper. Graph: interaction structure preserved. MM: visual signal available. Attr.: semantic annotations or derived labels. × not included; n.r. not reported. <sup>†</sup>Fedivertex nodes are servers, not users. Only MuMiN also combines all three, but it is organized around fact-checked misinformation; ClimateWeb adds user-level roles and the authored/received distinction.</p>
+    </section>
+
+    <!-- ============ Release ============ -->
     <section class="section" id="release" aria-labelledby="h-release">
       <div class="opener"><span class="opener__edge" aria-hidden="true"><span>ships</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-release">Release</h2></div>
       <div class="release">
-        <ol>
-          <li><strong>The ClimateWeb graph</strong>, as a gated dataset on Hugging Face for research use. Generated features are released under CC BY.</li>
-          <li><strong>The enrichment pipeline</strong>: code and manual annotations behind the post and user attributes, with their validation.</li>
-          <li><strong>Two example analyses</strong> with fixed splits, evaluation code and baseline results.</li>
-        </ol>
+        <div>
+          <ol class="steps">
+            <li><strong>The ClimateWeb graph</strong>, as a gated dataset on Hugging Face for research use. Generated features are released under CC BY; raw content remains under copyright by X and is subject to the developer terms.</li>
+            <li><strong>ClimateWeb_User</strong>, the active-user subgraph: 131,205 users with complete content profiles and 3,095,903 weighted, undirected <code>interacts</code> edges, plus community, <span class="nw">E–I</span> index and broker attributes.</li>
+            <li><strong>The enrichment pipeline</strong>: code, manual annotations and the label table with confidence and label source (GNN, LLM, human), with a robustness script.</li>
+            <li><strong>Two example analyses</strong> with the fixed chronological split, evaluation code and baseline results, plus an example notebook.</li>
+          </ol>
+          <p class="status"><span><b>Now:</b> camera-ready paper content, authors and figures.</span><span><b>Coming:</b> paper, dataset and code links.</span></p>
+        </div>
         <div class="privacy">
-          <h3>Privacy</h3>
+          <h3>Privacy by construction</h3>
           <ul>
-            <li>User and tweet identifiers are removed.</li>
-            <li>Tweet text is anonymized and replaced by a paraphrase.</li>
-            <li>Images are replaced by privacy-preserving generated captions.</li>
-            <li>Timestamps are coarsened: seconds and minutes are removed.</li>
+            <li>User, tweet and reply identifiers are replaced by random IDs.</li>
+            <li>Tweet and reply text is de-identified (spaCy, Presidio, regex), screened for crime, minor and self-harm content, and paraphrased.</li>
+            <li>Images are not released: each is represented by its generated, de-identified caption and five categorical labels.</li>
+            <li>Timestamps lose minutes and seconds, and also the hour wherever no more than 20 nodes share a timestamp.</li>
+            <li>Anonymization runs locally on Gemma4-31B, so no data is shared with third parties during anonymization.</li>
           </ul>
-          <p>Raw content remains under copyright by X and is subject to the developer terms.</p>
+          <div class="fidelity">
+            <p><b class="num">82.5%</b> of sentiment labels unchanged after paraphrasing (Cohen’s κ = 0.70)</p>
+            <p><b class="num">≤ 0.006</b> RMSLE change when engagement features are recomputed from anonymized text</p>
+          </div>
         </div>
       </div>
-      <p class="status"><span><b>Now:</b> abstract and figures from the accepted paper.</span><span><b>After camera-ready (14 Dec 2026):</b> authors and paper.</span><span><b>Before the conference:</b> dataset and code links.</span></p>
+
+      <div class="use">
+        <div class="use__col">
+          <h3>Good for</h3>
+          <ul>
+            <li>Echo-chamber measurement using the authored/received design</li>
+            <li>Community detection and brokerage analysis at realistic scale</li>
+            <li>Graph learning benchmarks; comparing tree models, GNNs and tabular foundation models</li>
+            <li>Thematic and visual-frame analyses of climate discourse</li>
+            <li>Studies of actor roles and audience composition</li>
+          </ul>
+        </div>
+        <div class="use__col use__col--no">
+          <h3>Not for</h3>
+          <ul>
+            <li>Re-identifying, profiling, surveilling or targeting individuals or accounts</li>
+            <li>Making decisions about individuals or inferring their sensitive characteristics</li>
+            <li>Real-time monitoring: the window is fixed at 2019–2022</li>
+            <li>Training systems meant to manipulate rather than understand discourse</li>
+          </ul>
+        </div>
+        <div class="use__col use__col--know">
+          <h3>Know before you use</h3>
+          <ul>
+            <li>English, image-bearing posts only; keyword selection favors explicit mentions</li>
+            <li>Engagement is a Q1 2023 snapshot; retweet edges and the follower graph are not included</li>
+            <li>Text is paraphrased; precomputed feature columns are included for reproducibility</li>
+            <li>Labels are model-generated with quantified noise; bots were not filtered</li>
+            <li>Topology is kept, so structural re-identification cannot be fully ruled out; access terms prohibit it</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
+    <!-- ============ BibTeX ============ -->
     <section class="section section--last" id="bibtex" aria-labelledby="h-bibtex">
       <div class="opener"><span class="opener__edge" aria-hidden="true"><span>cites</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-bibtex">BibTeX</h2></div>
       <div class="bib">
-        <pre><code>% The BibTeX entry will be added once the AAAI 2027 proceedings are published.</code></pre>
+        <button type="button" class="bib__copy" data-copy="#bibtex-code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span data-copy-label>Copy</span>
+        </button>
+<pre><code id="bibtex-code">@inproceedings{cheng2027climateweb,
+  title     = {{ClimateWeb}: A Multimodal Graph Dataset of Authored
+               and Received Climate Discourse on {X}},
+  author    = {Cheng, Ching-Yun and Lin, Chien-Yun and Nguyen, Anh-Nhat
+               and Zhang, Kexin and Bravo, Isaac and Keuper, Margret
+               and Prasse, Katharina},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
       </div>
+      <p class="small bib__note">Provisional entry: volume, number and pages will be added once the AAAI 2027 proceedings are published.</p>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer__inner">
       <span>ClimateWeb · AAAI 2027, Special Track on AI for Social Impact</span>
-      <span>Figures 1 and 2 are from the paper.</span>
+      <span>Figures 1 and 2 are from the paper; all other charts are drawn from its tables.</span>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var bar = document.querySelector('.topbar');
-      var onScroll = function () { bar.classList.toggle('is-scrolled', window.scrollY > 8); };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-  </script>
+  <script src="static/js/climateweb.js" defer></script>
 </body>
 </html>
