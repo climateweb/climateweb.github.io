@@ -273,10 +273,10 @@
           <div class="record__head">Tweet <small>· enriched attributes</small></div>
           <table aria-label="Tweet attributes, extraction method and validation score">
             <tbody>
-              <tr><th scope="row">sentiment</th><td>positive, neutral, negative<span class="how">XLM-T</span></td><td class="score num">0.962<small>F1, N = 900</small></td></tr>
-              <tr><th scope="row">emotion</th><td>scores for 11 emotions and the dominant one<span class="how">TweetNLP</span></td><td class="score num">0.762<small>F1, N = 900</small></td></tr>
-              <tr><th scope="row">rhetorical style</th><td>emotional appeals, logical reasoning, positive self-construction, negative representation of the other<span class="how">Qwen2.5-7B-Instruct, few-shot</span></td><td class="score num">0.826<small>F1, N = 800</small></td></tr>
-              <tr><th scope="row">named entities</th><td>18 entity types, from persons to laws to numeric values<span class="how">spaCy en_core_web_trf</span></td><td class="score num">0.789<small>F1, N = 1,704</small></td></tr>
+              <tr><th scope="row">sentiment</th><td>positive, neutral, negative<span class="how">XLM-T</span></td><td class="score num">0.962<small>F1, N = 900 · human κ 0.87</small></td></tr>
+              <tr><th scope="row">emotion</th><td>scores for 11 emotions and the dominant one<span class="how">TweetNLP</span></td><td class="score num">0.762<small>F1, N = 900 · human κ 0.61</small></td></tr>
+              <tr><th scope="row">rhetorical style</th><td>emotional appeals, logical reasoning, positive self-construction, negative representation of the other<span class="how">Qwen2.5-7B-Instruct, few-shot</span></td><td class="score num">0.826<small>F1, N = 800 · human κ 0.51/0.67</small></td></tr>
+              <tr><th scope="row">named entities</th><td>18 entity types, from persons to laws to numeric values<span class="how">spaCy en_core_web_trf</span></td><td class="score num">0.789<small>F1, N = 1,704 · human κ 0.83</small></td></tr>
               <tr><th scope="row">topic, theme</th><td>35 topics, mapped to 5 climate-discourse themes<span class="how">BERTopic with bge-base-en-v1.5, merged with Qwen3-30B-A3B</span></td><td class="score num">0.479<small>C<sub>V</sub> coherence</small></td></tr>
               <tr><th scope="row">visual labels</th><td>animals, climate action, consequences, setting, image type<span class="how">Gemini image captions mapped to labels with Llama 3</span></td><td class="score num">67–96%<small>human accept rate, ClimateTV</small></td></tr>
               <tr><th scope="row">engagement</th><td colspan="2">like, reply, retweet and quote counts (Q1 2023 snapshot)</td></tr>
@@ -284,24 +284,103 @@
           </table>
         </div>
         <div class="record record--user">
-          <div class="record__head">User <small>· 212,697 active users profiled</small></div>
+          <div class="record__head">User <small>· coverage differs by attribute</small></div>
           <table aria-label="User attributes and validation">
             <tbody>
-              <tr><th scope="row">actor type</th><td>citizen, journalist, politician, scientist/academic, organization, NGO, activist<span class="how">LLM-ensemble seed labels on 20,998 users, propagated with DeepGraphSAGE-4; released with a confidence score</span></td><td class="score num">62.1%<small>accuracy vs. 800 human labels</small></td></tr>
-              <tr><th scope="row">community</th><td colspan="2">21 Leiden communities of 500+ members (107,283 users), modularity Q = 0.60</td></tr>
-              <tr><th scope="row"><span class="nw">E–I</span> index</th><td colspan="2">per community, from −0.39 (insular) to +0.55 (outward-facing)</td></tr>
-              <tr><th scope="row">broker</th><td colspan="2">top decile in both betweenness and cross-community edges: 6,264 users</td></tr>
-              <tr><th scope="row">user type</th><td colspan="2">broadcaster, proactivist or targeted listener</td></tr>
+              <tr><th scope="row">actor type</th><td>citizen, journalist, politician, scientist/academic, organization, NGO, activist<span class="how">LLM-ensemble seed labels on 20,998 users, propagated with DeepGraphSAGE-4; released with a confidence score</span><span class="pop">212,697 active users</span></td><td class="score num">62.1%<small>accuracy vs. 800 human labels · human κ ≈ 0.51</small></td></tr>
+              <tr><th scope="row">community</th><td colspan="2">21 Leiden communities of 500+ members, modularity Q = 0.60<span class="pop">107,283 users</span></td></tr>
+              <tr><th scope="row"><span class="nw">E–I</span> index</th><td colspan="2">per community, from −0.39 (insular) to +0.55 (outward-facing)<span class="pop">21 communities</span></td></tr>
+              <tr><th scope="row">broker</th><td colspan="2">top decile in both betweenness and cross-community edges<span class="pop">6,264 brokers</span></td></tr>
+              <tr><th scope="row">user type</th><td colspan="2">broadcaster, proactivist or targeted listener<span class="pop">131,205 profiled users</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="records__note">Tweet scores are weighted F1 against human-labeled reference sets, except topics (C<sub>V</sub> coherence) and visual labels (per-super-category accept rate when the same labeling pipeline was validated with three independent human annotations on ClimateTV, Suppl. D). Active users are those connected to at least four tweets or replies.</p>
+        <p class="records__note">Tweet scores are weighted F1 against human-labeled reference sets, shown next to the agreement between two human annotators (Cohen’s κ, Suppl. K) as a ceiling, except topics (C<sub>V</sub> coherence) and visual labels (per-super-category accept rate when the same labeling pipeline was validated with three independent human annotations on ClimateTV, Suppl. D). Active users are those connected to at least four tweets or replies.</p>
       </div>
+      <div class="fields" id="fields">
+        <h3>What a record contains</h3>
+        <p class="small fields__lede">Field names, types and examples as listed in the paper’s schema (Tables 5 and 8). Examples are the paper’s own.</p>
+        <div class="fields__tabs" role="tablist" aria-label="Node type">
+          <button type="button" role="tab" id="ft-tweet" aria-controls="fp-tweet" aria-selected="true" data-fields-tab><span class="dot dot--tweet dot--sm" aria-hidden="true"></span>Tweet</button>
+          <button type="button" role="tab" id="ft-user" aria-controls="fp-user" aria-selected="false" tabindex="-1" data-fields-tab><span class="dot dot--user dot--sm" aria-hidden="true"></span>User</button>
+          <button type="button" role="tab" id="ft-reply" aria-controls="fp-reply" aria-selected="false" tabindex="-1" data-fields-tab><span class="dot dot--reply dot--sm" aria-hidden="true"></span>Reply</button>
+          <button type="button" role="tab" id="ft-cu" aria-controls="fp-cu" aria-selected="false" tabindex="-1" data-fields-tab><span class="dot dot--user dot--sm" aria-hidden="true"></span>ClimateWeb_User</button>
+        </div>
+        <div class="fields__panel" role="tabpanel" id="fp-tweet" aria-labelledby="ft-tweet">
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>text</code></th><td>string, paraphrased</td><td>Why are vulnerable ecosystems in the Arctic being threatened by climate change?</td></tr>
+              <tr><th scope="row"><code>created_at</code></th><td>datetime (ISO 8601)</td><td>minutes and seconds removed</td></tr>
+              <tr><th scope="row"><code>sentiment</code></th><td>categorical</td><td>neutral</td></tr>
+              <tr><th scope="row"><code>rhetorical_style</code></th><td>categorical</td><td>logical reasoning</td></tr>
+              <tr><th scope="row"><code>anger</code> … <code>trust</code></th><td>float, 11 emotions</td><td>fear = 0.52</td></tr>
+              <tr><th scope="row"><code>dominant_emotion</code></th><td>categorical</td><td>anticipation</td></tr>
+              <tr><th scope="row"><code>topic</code>, <code>theme</code></th><td>categorical</td><td>climate activism &amp; protests; civil society &amp; culture</td></tr>
+              <tr><th scope="row">18 entity lists</th><td>list of strings</td><td>loc = [Arctic]; money = [$11bn]</td></tr>
+              <tr><th scope="row"><code>label_type</code></th><td>categorical</td><td>Data Visualization</td></tr>
+              <tr><th scope="row"><code>label_setting</code></th><td>categorical</td><td>Residential/commercial</td></tr>
+              <tr><th scope="row"><code>label_consequences</code></th><td>categorical</td><td>Drought</td></tr>
+              <tr><th scope="row"><code>label_climateaction</code></th><td>categorical</td><td>Sustainable energy</td></tr>
+              <tr><th scope="row"><code>label_animals</code></th><td>categorical</td><td>Land mammal</td></tr>
+              <tr><th scope="row"><code>like_count</code>, <code>reply_count</code>, <code>retweet_count</code>, <code>quote_count</code></th><td>integer</td><td>like_count = 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fields__panel" role="tabpanel" id="fp-user" aria-labelledby="ft-user" hidden>
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>verified</code></th><td>boolean</td><td>true</td></tr>
+              <tr><th scope="row"><code>actor_type</code></th><td>categorical, one per label source</td><td>NGO</td></tr>
+              <tr><th scope="row"><code>label_source</code></th><td>categorical</td><td>gnn (212,697 active users) / llm (20,998 seed users) / human (800 users)</td></tr>
+              <tr><th scope="row"><code>actor_type_confidence</code></th><td>float, gnn labels only</td><td>0.87</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Original user IDs are replaced by random identifiers. No demographic attributes are collected or inferred.</p>
+        </div>
+        <div class="fields__panel" role="tabpanel" id="fp-reply" aria-labelledby="ft-reply" hidden>
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>text</code></th><td>string, paraphrased</td><td>The tricky question is whether that is just due to a random series of unusual years or partly due to Arctic warming.</td></tr>
+              <tr><th scope="row"><code>created_at</code></th><td>datetime (ISO 8601)</td><td>minutes and seconds removed</td></tr>
+            </tbody>
+          </table>
+          <p class="small">Replies carry no author metadata. They link to the tweet they answer (<code>in_response_to</code>) and to the users they mention.</p>
+        </div>
+        <div class="fields__panel" role="tabpanel" id="fp-cu" aria-labelledby="ft-cu" hidden>
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>community_id</code></th><td>integer</td><td>13605</td></tr>
+              <tr><th scope="row"><code>ei_index</code></th><td>float</td><td>0.2484</td></tr>
+              <tr><th scope="row"><code>is_broker</code></th><td>boolean</td><td>true</td></tr>
+              <tr><th scope="row"><code>user_type</code></th><td>categorical</td><td>broadcaster / proactivist / targeted listener</td></tr>
+              <tr><th scope="row">User <code>interacts</code> User</th><td>undirected, weighted edge</td><td>weight = number of linking paths over five tweet/reply patterns</td></tr>
+            </tbody>
+          </table>
+          <p class="small">The active-user subgraph (Suppl. F): 131,205 users, 1,857,954 tweets, 2,784,446 replies and 3,095,903 <code>interacts</code> edges. It keeps all ClimateWeb attributes and adds these. Community detection, brokerage and GNN message passing run on the <code>interacts</code> layer.</p>
+        </div>
+      </div>
+
     </section>
 
     <!-- ============ Users & communities ============ -->
     <section class="section" id="users" aria-labelledby="h-users">
       <div class="opener"><span class="opener__edge" aria-hidden="true"><span>profiles</span></span><span class="opener__node" aria-hidden="true"></span><h2 id="h-users">Users and communities</h2></div>
+      <div class="funnel">
+        <h3>Which users carry which labels</h3>
+        <p class="small funnel__lede">Every user is in the graph; richer attributes cover nested subsets. Pick the layer your question needs.</p>
+        <ol class="funnel__list">
+          <li style="--w:100%"><span class="funnel__bar" aria-hidden="true"></span><b class="num">910,592</b><span class="funnel__what"><strong>All users</strong> · graph topology, <code>verified</code></span></li>
+          <li style="--w:23.4%"><span class="funnel__bar" aria-hidden="true"></span><b class="num">212,697</b><span class="funnel__what"><strong>Active users</strong> (≥ 4 tweets or replies) · <code>actor_type</code> with confidence</span></li>
+          <li style="--w:14.4%"><span class="funnel__bar" aria-hidden="true"></span><b class="num">131,205</b><span class="funnel__what"><strong>Profiled users</strong> · authored and received profiles, <code>user_type</code>, ClimateWeb_User</span></li>
+          <li style="--w:11.8%"><span class="funnel__bar" aria-hidden="true"></span><b class="num">107,283</b><span class="funnel__what"><strong>In the 21 main communities</strong> · <code>community_id</code>, <span class="nw">E–I</span> index</span></li>
+          <li style="--w:0.7%"><span class="funnel__bar" aria-hidden="true"></span><b class="num">6,264</b><span class="funnel__what"><strong>Brokers</strong> · <code>is_broker</code> = true</span></li>
+        </ol>
+      </div>
+
 
       <div class="duo">
         <div class="card">
@@ -321,7 +400,7 @@
             </div>
             <p class="conf__note" data-conf-note>450 of the 800 human-labeled test users pass this threshold.</p>
           </div>
-          <p class="small">Recommended: all labels for aggregate, community-level analyses; confidence ≥ 0.7 or confidence weighting for user-level and per-type analyses. Treat activist labels as indicative (Table 14, Suppl. J).</p>
+          <p class="small">Recommended: all labels for aggregate, community-level analyses; confidence ≥ 0.7 or confidence weighting for user-level and per-type analyses. Report per-type results on both. Confidence ranks labels well but is overconfident (mean 0.72 vs. 62.1% accuracy, ECE 0.10), so use it to filter or weight, not as a probability (Table 14, Suppl. J).</p>
         </div>
 
         <div class="card">
@@ -337,6 +416,7 @@
             <li><span>Activist</span><span class="hbars__bar"><span style="width:20%"></span></span><b class="num">20%</b></li>
           </ul>
           <p class="small">Against 800 human labels the propagated types reach 62.1% accuracy and 53.4 macro F1, close to the LLM seed labels (66.6%, 61.0) and to human inter-annotator agreement (62–63%). Against the LLM-ensemble labels of the 3,150 test users: 73.5% and 65.9 (Table 2).</p>
+          <p class="small"><b>Where errors go.</b> Mistakes drift toward citizen: 47% of human-labeled activists, 41% of politicians and 35% of journalists are predicted as citizens, which inflates the citizen share. Filtering does not rescue activists (F1 0.26 on all labels, 0.18 at ≥ 0.7); the paper suggests merging activist and NGO into one advocacy group when that distinction matters (Table 16, Suppl. J.1).</p>
         </div>
       </div>
 
@@ -355,23 +435,11 @@
         <div class="cbar__brace" aria-hidden="true"><span style="flex-grow:47874">Top 4: 45% of users</span><span style="flex-grow:59409"></span></div>
         <p class="figref">After Figure 3 of the paper. Modularity Q = 0.60, above the strong-division threshold of 0.50.</p>
 
-        <div class="types">
-          <article class="type">
-            <p class="type__tag">Type I</p>
-            <h4>NGO communities</h4>
-            <p>Led by NGOs, with a slight over-representation of politicians.</p>
-          </article>
-          <article class="type">
-            <p class="type__tag">Type II</p>
-            <h4>Institutional communities</h4>
-            <p>Dominated by organizations and scientists/academics. The most insular (lowest <span class="nw">E–I</span> index): evidence-based discourse circulating within institutional boundaries.</p>
-          </article>
-          <article class="type">
-            <p class="type__tag">Type III</p>
-            <h4>Citizen communities</h4>
-            <p>Dominated by citizens, supported by journalists and activists, with the most outward-facing, mobilization-oriented communication.</p>
-          </article>
-        </div>
+        <dl class="types">
+          <div><dt>Type I · NGO communities</dt><dd>Led by NGOs, with a slight over-representation of politicians.</dd></div>
+          <div><dt>Type II · Institutional communities</dt><dd>Dominated by organizations and scientists/academics. The most insular (lowest <span class="nw">E–I</span> index): evidence-based discourse circulating within institutional boundaries.</dd></div>
+          <div><dt>Type III · Citizen communities</dt><dd>Dominated by citizens, supported by journalists and activists, with the most outward-facing, mobilization-oriented communication.</dd></div>
+        </dl>
 
         <div class="ei">
           <div class="ei__head">
@@ -400,11 +468,10 @@
       <!-- 4.1 -->
       <article class="study" id="polarization" aria-labelledby="h-pol">
         <div class="study__intro">
-          <p class="study__num">4.1</p>
-          <h3 id="h-pol">Network isolation and authored–received gaps</h3>
+          <h3 id="h-pol"><span class="study__num">4.1</span>Network isolation and authored–received gaps</h3>
           <p>Within each of the 21 communities, users are clustered by their authored tone. For each cluster we take the gap between authored and received content across five dimensions, and correlate the community’s mean gap with its <span class="nw">E–I</span> index.</p>
           <p class="result">Insular communities show <strong>smaller gaps</strong> between what their members author and what they receive. Outward-facing communities show larger ones.</p>
-          <p class="muted small">Cluster-level <i>r</i> = 0.50–0.56 for rhetorical style, topic, visual type and visual consequence; weak for emotion (0.21). The direction is positive in over 98% of random 15-community subsets for these four, and holds after controlling for community size (<i>r</i> = 0.49–0.54). At the individual user level there is no significant correlation (|<i>r</i>| ≤ 0.19, all <i>q</i> ≥ 0.69).</p>
+          <p class="muted small">Cluster-level <i>r</i> = 0.50–0.56 for rhetorical style, topic, visual type and visual consequence; weak for emotion (0.21). The direction is positive in over 98% of random 15-community subsets for these four, and holds after controlling for community size (<i>r</i> = 0.49–0.54); controlling for user activity as well weakens it to <i>r</i> = 0.37–0.45, and emotion vanishes (−0.01; Table 25). At the individual user level there is no significant correlation (|<i>r</i>| ≤ 0.19, all <i>q</i> ≥ 0.69).</p>
         </div>
         <figure class="chart chart--pol">
           <div class="chart__legend" aria-hidden="true">
@@ -421,11 +488,10 @@
       <!-- 4.2 -->
       <article class="study" id="engagement" aria-labelledby="h-eng">
         <div class="study__intro">
-          <p class="study__num">4.2</p>
-          <h3 id="h-eng">Engagement prediction</h3>
+          <h3 id="h-eng"><span class="study__num">4.2</span>Engagement prediction</h3>
           <p>Predict a tweet’s engagement (likes + retweets + replies) from 50 features covering user history and identity, content, visual attributes, timing and network context. The split is chronological (70/15/15) and the score is RMSLE. Tabular foundation models get the labeled rows as in-context examples; tree models are trained on the same rows.</p>
           <p class="result">With 5,000 labeled examples, TabFM matches the full AutoGluon ensemble: <strong class="num">0.34%</strong> of the training labels.</p>
-          <p class="muted small">CatBoost needs ten times more rows to reach the same error. TabFM plateaus between 5k and 20k and degrades beyond; TabPFN v3 keeps improving; CatBoost is lowest at 50k.</p>
+          <p class="muted small">CatBoost needs ten times more rows to reach the same error. TabFM plateaus between 5k and 20k and degrades beyond; TabPFN v3 keeps improving; CatBoost is lowest at 50k. The benchmark assumes an online setting in which a user’s earlier engagement is known; without that history the ranking changes (below).</p>
         </div>
         <figure class="chart chart--eng">
           <div class="chart__top">
@@ -448,10 +514,30 @@
               <tr><th scope="row">User identity</th><td><span class="ib" style="--w:17.9%"></span><span class="num">17.9%</span></td><td><span class="ib" style="--w:25.9%"></span><span class="num">25.9%</span></td><td><span class="ib" style="--w:22.7%"></span><span class="num">22.7%</span></td></tr>
               <tr><th scope="row">Content and style</th><td><span class="ib" style="--w:12.4%"></span><span class="num">12.4%</span></td><td><span class="ib" style="--w:10.5%"></span><span class="num">10.5%</span></td><td><span class="ib" style="--w:3.7%"></span><span class="num">3.7%</span></td></tr>
               <tr><th scope="row">Network context</th><td><span class="ib" style="--w:2.0%"></span><span class="num">2.0%</span></td><td><span class="ib" style="--w:2.6%"></span><span class="num">2.6%</span></td><td><span class="ib" style="--w:1.1%"></span><span class="num">1.1%</span></td></tr>
-              <tr><th scope="row">Temporal</th><td><span class="ib" style="--w:0.5%"></span><span class="num">0.5%</span></td><td><span class="ib" style="--w:0.3%"></span><span class="num">0.3%</span></td><td><span class="ib" style="--w:0%"></span><span class="num">0.0%</span></td></tr>
+              <tr><th scope="row">Temporal</th><td><span class="ib" style="--w:0.5%"></span><span class="num">0.5%</span></td><td><span class="ib" style="--w:0.3%"></span><span class="num">0.3%</span></td><td><span class="ib ib--zero"></span><span class="num">0.0%</span></td></tr>
             </tbody>
           </table>
         </div>
+        <div class="regime">
+          <h4>Does it hold for new authors?</h4>
+          <p class="small">Test RMSLE by author regime. Whether the author was seen in training matters most; without author history, the model ranking depends on the split (Table 34, Suppl. S).</p>
+          <div class="regime__scroll" tabindex="0" role="region" aria-label="Engagement RMSLE by author regime">
+          <table class="regime__table">
+            <thead><tr><th scope="col">Split, test authors</th><th scope="col">Author history</th><th scope="col" class="r">Constant</th><th scope="col" class="r">Best tree</th><th scope="col" class="r">TabPFN v3</th><th scope="col" class="r">TabFM</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chronological, seen (50.3%)</th><td>available</td><td class="r num">1.554</td><td class="r num best">1.111</td><td class="r num">1.136</td><td class="r num">1.146</td></tr>
+              <tr><th scope="row">Chronological, unseen (49.7%)</th><td>earlier test tweets</td><td class="r num">1.500</td><td class="r num best">1.355</td><td class="r num">1.407</td><td class="r num">1.385</td></tr>
+              <tr><th scope="row">Chronological, unseen (49.7%)</th><td>none (cold start)</td><td class="r num">1.500</td><td class="r num best">1.399</td><td class="r num">1.443</td><td class="r num">1.448</td></tr>
+              <tr><th scope="row">Random-row (98% seen)</th><td>available</td><td class="r">–</td><td class="r num best">1.074</td><td class="r num">1.112</td><td class="r num">1.114</td></tr>
+              <tr><th scope="row">Random-row (98% seen)</th><td>none</td><td class="r">–</td><td class="r num best">1.286</td><td class="r num">1.294</td><td class="r num">1.303</td></tr>
+              <tr><th scope="row">User-disjoint (0% seen)</th><td>available</td><td class="r">–</td><td class="r num best">1.118</td><td class="r num">1.119</td><td class="r num">1.122</td></tr>
+              <tr class="is-flip"><th scope="row">User-disjoint (0% seen)</th><td>none</td><td class="r">–</td><td class="r num">1.380</td><td class="r num best">1.299</td><td class="r num">1.322</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="figref">Lowest error per row in bold. Best tree: best of CatBoost, LightGBM, XGBoost and AutoGluon. Constant: training-set mean of log(1 + y). The foundation models lead only under the user-disjoint cold start, which the paper reports as an observation rather than a general advantage.</p>
+        </div>
+
       </article>
     </section>
 
@@ -487,7 +573,7 @@
       <div class="release">
         <div>
           <ol class="steps">
-            <li><strong>The ClimateWeb graph</strong>, as a gated dataset on Hugging Face for research use. Generated features are released under CC BY; raw content remains under copyright by X and is subject to the developer terms.</li>
+            <li><strong>The ClimateWeb graph</strong>, as a gated dataset on Hugging Face for research use. Generated features are released under CC BY; access is gated and limited to research. Original tweets and images are not distributed: they remain the property of their authors and X.</li>
             <li><strong>ClimateWeb_User</strong>, the active-user subgraph: 131,205 users with complete content profiles and 3,095,903 weighted, undirected <code>interacts</code> edges, plus community, <span class="nw">E–I</span> index and broker attributes.</li>
             <li><strong>The enrichment pipeline</strong>: code, manual annotations and the label table with confidence and label source (GNN, LLM, human), with a robustness script.</li>
             <li><strong>Two example analyses</strong> with the fixed chronological split, evaluation code and baseline results, plus an example notebook.</li>
@@ -499,24 +585,25 @@
           <ul>
             <li>User, tweet and reply identifiers are replaced by random IDs.</li>
             <li>Tweet and reply text is de-identified (spaCy, Presidio, regex), screened for crime, minor and self-harm content, and paraphrased.</li>
-            <li>Images are not released: each is represented by its generated, de-identified caption and five categorical labels.</li>
+            <li>Images are not released; each is represented by image-derived labels in five super-categories (and, per the main text, a generated, de-identified caption).</li>
             <li>Timestamps lose minutes and seconds, and also the hour wherever no more than 20 nodes share a timestamp.</li>
             <li>Anonymization runs locally on Gemma4-31B, so no data is shared with third parties during anonymization.</li>
+            <li>Nearest-neighbour check: if a node’s anonymized text is still among the 20 most similar to its original, its text is removed entirely.</li>
           </ul>
           <div class="fidelity">
             <p><b class="num">82.5%</b> of sentiment labels unchanged after paraphrasing (Cohen’s κ = 0.70)</p>
-            <p><b class="num">≤ 0.006</b> RMSLE change when engagement features are recomputed from anonymized text</p>
+            <p><b class="num">≤ 0.006</b> RMSLE change when engagement features are recomputed from anonymized text; the released features give identical predictions</p>
           </div>
         </div>
       </div>
 
       <div class="use">
         <div class="use__col">
-          <h3>Good for</h3>
+          <h3>Suggested uses</h3>
           <ul>
             <li>Echo-chamber measurement using the authored/received design</li>
             <li>Community detection and brokerage analysis at realistic scale</li>
-            <li>Graph learning benchmarks; comparing tree models, GNNs and tabular foundation models</li>
+            <li>Comparing model families (tree models, GNNs, tabular foundation models) on fixed splits</li>
             <li>Thematic and visual-frame analyses of climate discourse</li>
             <li>Studies of actor roles and audience composition</li>
           </ul>
@@ -533,9 +620,10 @@
         <div class="use__col use__col--know">
           <h3>Know before you use</h3>
           <ul>
-            <li>English, image-bearing posts only; keyword selection favors explicit mentions</li>
+            <li>English, image-bearing posts only; keyword selection favors explicit mentions; deleted or protected posts are absent</li>
+            <li>No original IDs: records cannot be rehydrated or joined to other X data, and replies carry no author</li>
             <li>Engagement is a Q1 2023 snapshot; retweet edges and the follower graph are not included</li>
-            <li>Text is paraphrased; precomputed feature columns are included for reproducibility</li>
+            <li>Text is paraphrased, so re-labeling it will not exactly reproduce the released labels (82.5% sentiment agreement); precomputed feature columns are included</li>
             <li>Labels are model-generated with quantified noise; bots were not filtered</li>
             <li>Topology is kept, so structural re-identification cannot be fully ruled out; access terms prohibit it</li>
           </ul>

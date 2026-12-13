@@ -297,3 +297,9 @@ Figures beyond Fig. 1–2 are drawn natively (inline SVG/HTML, `static/js/climat
 - **Stacked bars**: behavioral user types (tweet amber = authored, reply teal = received, stripes = both); community sizes (user sky, top 4 solid, rest wash).
 - **Comparison table** (Table 3): ours row in user-sky wash with an ink rule, horizontally scrollable in its frame on phones.
 - Motion: bars grow in once on scroll; hero edges draw in. All of it is disabled under `prefers-reduced-motion`.
+
+### Review pass 2 (2026-12-13)
+- Charts render at the host's real width; below 520px they switch to a narrow layout (labels above rows, no in-chart series names) instead of scrolling. They redraw via ResizeObserver.
+- Engagement chart: hover previews a budget, click or keys commit it; the readout ranks models by RMSLE and shows no derived deltas.
+- Segmented controls and field tabs accept arrow keys. All transitions sit inside `prefers-reduced-motion: no-preference`.
+- New components: subset funnel (user populations), field explorer (tabs, Tables 5/8), author-regime table (Table 34), population pills (`.pop`) on user attributes. Community types are one bordered definition table, not cards.
